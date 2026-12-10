@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会议室预订 · 手机预览</title>
+<link rel="stylesheet" href="styles.css">
+<script src="data.js"></script>
+<style>
+  .phones { display: flex; flex-wrap: wrap; gap: 24px; }
+  .phone { flex: 0 0 auto; }
+  .phone .cap { font-size: 13px; color: var(--gray-700); margin-bottom: 6px; font-weight: 600; }
+  .phone iframe { width: 375px; height: 667px; border: 10px solid #111827; border-radius: 28px; background: #fff; }
+</style>
+</head>
+<body>
+<script>protoBar('mobile.html', []);</script>
+<main class="wrap">
+  <h1>手机预览（375×667）</h1>
+  <p class="muted">下面每个框都是真实页面按手机宽度显示，可以直接点。手机上首页换成“选会议室 → 看当天时段列表”的样子，按钮和输入框都不小于 40 像素高。也可以直接用手机浏览器打开这些页面。</p>
+  <div class="phones">
+    <div class="phone"><div class="cap">首页：今天的时段列表</div><iframe src="index.html"></iframe></div>
+    <div class="phone"><div class="cap">首页：点开我订的（取消）</div><iframe src="index.html?state=mine"></iframe></div>
+    <div class="phone"><div class="cap">预订：填写</div><iframe src="book.html"></iframe></div>
+    <div class="phone"><div class="cap">预订：缺少主题和预订人</div><iframe src="book.html?state=missing"></iframe></div>
+    <div class="phone"><div class="cap">预订：撞车</div><iframe src="book.html?state=conflict"></iframe></div>
+    <div class="phone"><div class="cap">会议室管理</div><iframe src="admin.html"></iframe></div>
+    <div class="phone"><div class="cap">会议室管理：修改</div><iframe src="admin.html?state=edit"></iframe></div>
+  </div>
+</main>
+</body>
+</html>

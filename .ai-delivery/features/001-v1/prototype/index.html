@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会议室预订 · 日程</title>
+<link rel="stylesheet" href="styles.css">
+<script src="data.js"></script>
+</head>
+<body>
+<script>
+protoBar('index.html', [['normal', '正常（今天）'], ['many', '数据很多'], ['empty', '还没有会议室'], ['error', '加载失败'],
+  ['mine', '点开：我订的（可取消）'], ['others', '点开：别人订的'], ['started', '点开：我订的但已开始'], ['cancelled', '取消成功后']]);
+</script>
+
+<header class="topbar"><div class="inner">
+  <a class="brand" href="index.html">会议室预订</a>
+  <span class="spacer"></span>
+  <a class="btn primary sm" href="book.html">＋ 预订</a>
+</div></header>
+
+<main class="wrap">
+  <div class="datebar">
+    <span class="date-title" id="dateTitle"></span>
+    <a class="btn sm" id="prevDay">‹ 前一天</a>
+    <a class="btn sm" id="todayBtn">今天</a>
+    <a class="btn sm" id="nextDay">后一天 ›</a>
+    <input type="date" id="datePick" aria-label="选择日期">
+  </div>
+  <div id="pastNote"></div>
+  <div class="legend">
+    <span><i style="background:#fff"></i>空着（点一下预订）</span>
+    <span><i style="background:var(--booked);border-color:var(--booked-b)"></i>被订了</span>
+    <span><i style="background:var(--mine);border-color:var(--mine-b)"></i>本设备订的</span>
+    <span><i class="cell-past"></i>已过去，不能订</span>
+    <span><b class="now-tag">—</b> 现在</span>
+  </div>
+  <div id="content"></div>
+</main>
+
+<div class="footer">
+  <a href="admin-login.html">会议室管理</a> <span class="tbd" title="待定规则 R10：首页底部放一个不显眼的“会议室管理”入口">待定</span>
+  <div style="margin-top:6px">只能取消在本设备、本浏览器上订的预订；换设备或清除浏览器数据后不能再取消。</div>
+</div>
+
+<div class="mask" id="mask"><div class="dialog" id="dialog"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var state = q('state') || 'normal';
+var date = q('date') || NOW.date;
+var rooms = ROOMS, bookings = BOOKINGS;
+if (state === 'many') { var m = manyData(); rooms = m.rooms; bookings = m.bookings; }
+if (state === 'empty') rooms = [];
+var SLOTS = []; for (var t = DAY_START; t < DAY_END; t += STEP) SLOTS.push(t);
+
+function link(d) { return 'index.html?date=' + d + (state === 'many' ? '&state=many' : ''); }
+document.getElementById('dateTitle').innerHTML = esc(dateLabel(date)) + (date === NOW.date ? ' <span class="today-tag">今天</span>' : '');
+document.getElementById('prevDay').href = link(addDays(date, -1));
+document.getElementById('nextDay').href = link(addDays(date, 1));
+document.getElementById('todayBtn').href = link(NOW.date);
+var dp = document.getElementById('datePick'); dp.value = date;
+dp.onchange = function () { if (dp.value) location.href = link(dp.value); };
+if (date < NOW.date) document.getElementById('pastNote').innerHTML = '<div class="notice info small">这是过去的日期，只能查看，不能预订。</div>';
+
+function dayBookings(roomId) { return bookings.filter(function (b) { return b.room === roomId && b.date === date && !b.cancelled; }); }
+function bookingAt(roomId, m) { var l = dayBookings(roomId); for (var i = 0; i < l.length; i++) if (toMin(l[i].s) <= m && m < toMin(l[i].e)) return l[i]; return null; }
+function isNowRow(m) { return date === NOW.date && m <= NOW.min && NOW.min < m + STEP; }
+
+function render() {
+  var c = document.getElementById('content');
+  if (state === 'error') {
+    c.innerHTML = '<div class="empty"><div class="icon">⚠️</div><h2>日程没有加载出来</h2><p class="muted">可能是网络或服务暂时有问题，请稍后重试。</p><a class="btn primary" href="index.html?state=error">重试</a></div>';
+    return;
+  }
+  if (!rooms.length) {
+    c.innerHTML = '<div class="empty"><div class="icon">🏢</div><h2>还没有会议室</h2><p class="muted">管理员添加会议室后，这里会显示每间会议室的空闲情况。</p><a class="btn" href="admin-login.html">我是管理员，去添加</a></div>';
+    return;
+  }
+  // 桌面网格
+  var h = '<div class="desktop-view"><div class="grid-scroll"><table class="grid' + (rooms.length > 8 ? ' many' : '') + '"><thead><tr><th class="tcol">时间</th>';
+  rooms.forEach(function (r) { h += '<th>' + esc(r.name) + '<span class="cap">能坐 ' + r.cap + ' 人</span></th>'; });
+  h += '</tr></thead><tbody>';
+  var skip = {};
+  SLOTS.forEach(function (m) {
+    h += '<tr' + (isNowRow(m) ? ' class="now-row"' : '') + '><th class="tcol">' + fmt(m) + (isNowRow(m) ? '<br><span class="now-tag">现在</span>' : '') + '</th>';
+    rooms.forEach(function (r) {
+      if (skip[r.id + '-' + m]) return;
+      var b = bookingAt(r.id, m);
+      if (b) {
+        var span = (toMin(b.e) - toMin(b.s)) / STEP;
+        for (var k = 1; k < span; k++) skip[r.id + '-' + (m + k * STEP)] = 1;
+        h += '<td class="bk" rowspan="' + span + '"><button class="bk-card' + (b.mine ? ' mine' : '') + (hasStarted(b) && toMin(b.e) <= NOW.min || b.date < NOW.date ? ' past' : '') +
+          '" onclick="openBooking(' + b.id + ')" title="' + esc(b.topic + ' · ' + b.who + ' · ' + b.s + '–' + b.e) + '"><span class="t">' + esc(b.topic) + '</span><span class="w">' + esc(b.who) +
+          (b.mine ? '<span class="mine-tag">我订的</span>' : '') + ' · ' + b.s + '–' + b.e + '</span></button></td>';
+      } else if (isPastSlot(date, m)) {
+        h += '<td class="cell-past" title="已过去"></td>';
+      } else {
+        h += '<td><button class="cell-free" onclick="goBook(' + r.id + ',' + m + ')">＋ 预订 ' + fmt(m) + '</button></td>';
+      }
+    });
+    h += '</tr>';
+  });
+  h += '</tbody></table></div></div>';
+  // 手机列表
+  var cur = +(q('room') || rooms[0].id);
+  h += '<div class="mobile-view"><div class="room-tabs">';
+  rooms.forEach(function (r) { h += '<button class="room-tab' + (r.id === cur ? ' on' : '') + '" onclick="pickRoom(' + r.id + ')">' + esc(r.name) + ' <span class="cap">' + r.cap + '人</span></button>'; });
+  h += '</div><div class="slot-list">';
+  for (var i = 0; i < SLOTS.length;) {
+    var m = SLOTS[i], b = bookingAt(cur, m);
+    if (b) {
+      var end = toMin(b.e);
+      h += '<div class="slot booked' + (b.mine ? ' mine' : '') + (isNowRow(m) ? ' now' : '') + '" onclick="openBooking(' + b.id + ')"><span class="time">' + b.s + '–' + b.e + '</span><span class="body"><div class="t">' + esc(b.topic) + '</div><div class="w">' + esc(b.who) + (b.mine ? ' <span class="mine-tag">我订的</span>' : '') + '</div></span><span class="muted">›</span></div>';
+      i += (end - m) / STEP;
+    } else if (isPastSlot(date, m)) {
+      h += '<div class="slot past"><span class="time">' + fmt(m) + '–' + fmt(m + STEP) + '</span><span class="body">已过去</span></div>'; i++;
+    } else {
+      h += '<div class="slot free' + (isNowRow(m) ? ' now' : '') + '"><span class="time">' + fmt(m) + '–' + fmt(m + STEP) + '</span><span class="body">空着' + (isNowRow(m) ? ' · 正在进行的这一格 <span class="tbd" title="待定规则 R2">待定</span>' : '') + '</span><button class="btn sm primary" onclick="goBook(' + cur + ',' + m + ')">预订</button></div>'; i++;
+    }
+  }
+  h += '</div><p class="small muted">连续多格：先点开始的那一格，在预订页里选结束时间。</p></div>';
+  c.innerHTML = h;
+}
+function pickRoom(id) { history.replaceState(null, '', 'index.html?date=' + date + '&room=' + id + (state === 'many' ? '&state=many' : '')); render(); }
+function goBook(room, m) { location.href = 'book.html?room=' + room + '&date=' + date + '&s=' + fmt(m); }
+
+function openBooking(id) {
+  var b = bookings.filter(function (x) { return x.id === id; })[0];
+  var h = '<h2>' + esc(b.topic) + '</h2><dl><dt>会议室</dt><dd>' + esc(roomName(b.room, rooms)) + '</dd><dt>时间</dt><dd>' + esc(dateLabel(b.date)) + ' ' + b.s + '–' + b.e + '</dd><dt>预订人</dt><dd>' + esc(b.who) + (b.mine ? ' <span class="mine-tag">本设备订的</span>' : '') + '</dd></dl>';
+  if (b.mine && !hasStarted(b)) {
+    h += '<div class="actions"><button class="btn" onclick="closeDlg()">关闭</button><button class="btn danger" onclick="confirmCancel(' + b.id + ')">取消这条预订</button></div>';
+  } else if (b.mine) {
+    h += '<div class="notice warn small">这条预订已经开始，不能取消。</div><div class="actions"><button class="btn" onclick="closeDlg()">关闭</button></div>';
+  } else {
+    h += '<div class="notice info small">这条预订不是在本设备上订的，不能在这里取消。需要用这个时段请直接联系 ' + esc(b.who) + '。</div><div class="actions"><button class="btn" onclick="closeDlg()">关闭</button></div>';
+  }
+  document.getElementById('dialog').innerHTML = h; document.getElementById('mask').className = 'mask show';
+}
+function confirmCancel(id) {
+  var b = bookings.filter(function (x) { return x.id === id; })[0];
+  document.getElementById('dialog').innerHTML = '<h2>确定取消这条预订？</h2><p>' + esc(roomName(b.room, rooms)) + ' · ' + esc(dateLabel(b.date)) + ' ' + b.s + '–' + b.e + '<br>「' + esc(b.topic) + '」</p><p class="small muted">取消后这个时段恢复为空着，别人可以预订。取消后不能撤回。</p>' +
+    '<div class="actions"><button class="btn" onclick="openBooking(' + id + ')">不取消</button><button class="btn danger" onclick="doCancel(' + id + ')">确定取消</button></div>';
+}
+function doCancel(id) { bookings.forEach(function (b) { if (b.id === id) b.cancelled = true; }); closeDlg(); render(); toast('已取消，该时段恢复为空着'); }
+function closeDlg() { document.getElementById('mask').className = 'mask'; }
+document.getElementById('mask').onclick = function (e) { if (e.target.id === 'mask') closeDlg(); };
+
+render();
+if (state === 'mine') openBooking(103);
+if (state === 'others') openBooking(102);
+if (state === 'started') openBooking(105);
+if (state === 'cancelled') doCancel(103);
+</script>
+</body>
+</html>

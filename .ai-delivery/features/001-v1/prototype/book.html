@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会议室预订 · 预订</title>
+<link rel="stylesheet" href="styles.css">
+<script src="data.js"></script>
+</head>
+<body>
+<script>
+protoBar('book.html', [['normal', '正常填写'], ['missing', '缺少主题和预订人'], ['invalid', '结束不晚于开始'], ['past', '已过去的时段'],
+  ['conflict', '撞车（一条）'], ['multi', '撞车（多条）'], ['race', '同时提交被抢先'], ['neterror', '提交失败'], ['success', '预订成功']]);
+</script>
+
+<header class="topbar"><div class="inner">
+  <a class="brand" href="index.html">会议室预订</a>
+  <span class="spacer"></span>
+  <a class="btn sm" href="index.html">返回日程</a>
+</div></header>
+
+<main class="wrap">
+  <div class="form" id="main">
+    <h1>预订会议室</h1>
+    <div id="msg"></div>
+    <form class="card" id="f" novalidate>
+      <div class="field" id="f-room">
+        <label for="room">会议室</label>
+        <select id="room"></select>
+      </div>
+      <div class="field" id="f-date">
+        <label for="date">日期</label>
+        <input type="date" id="date">
+      </div>
+      <div class="row2">
+        <div class="field" id="f-s"><label for="s">开始</label><select id="s"></select></div>
+        <div class="field" id="f-e"><label for="e">结束</label><select id="e"></select></div>
+      </div>
+      <div class="hint small muted" style="margin:-6px 0 14px" id="dur"></div>
+      <div class="field" id="f-topic">
+        <label for="topic">会议主题 <span class="counter" id="c-topic">0/50</span></label>
+        <input id="topic" maxlength="50" placeholder="例如：产品周会">
+        <div class="err-msg" id="err-topic"></div>
+      </div>
+      <div class="field" id="f-who">
+        <label for="who">预订人 <span class="counter" id="c-who">0/20</span></label>
+        <input id="who" maxlength="20" placeholder="填你的名字">
+        <div class="hint" id="whoHint"></div>
+        <div class="err-msg" id="err-who"></div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn primary">确认预订</button>
+        <a class="btn" href="index.html">取消</a>
+      </div>
+      <p class="small muted" style="margin:12px 0 0">预订成功后，只能在本设备、本浏览器上取消这条预订。</p>
+    </form>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+var state = q('state') || 'normal';
+var $ = function (id) { return document.getElementById(id); };
+ROOMS.forEach(function (r) { $('room').innerHTML += '<option value="' + r.id + '">' + esc(r.name) + '（能坐 ' + r.cap + ' 人）</option>'; });
+for (var t = DAY_START; t < DAY_END; t += STEP) $('s').innerHTML += '<option>' + fmt(t) + '</option>';
+for (var t2 = DAY_START + STEP; t2 <= DAY_END; t2 += STEP) $('e').innerHTML += '<option>' + fmt(t2) + '</option>';
+
+// 各演示状态的预填内容
+var preset = {
+  normal:   { room: q('room') || 1, date: q('date') || NOW.date, s: q('s') || '15:00', topic: '', who: '李娜' },
+  missing:  { room: 3, date: NOW.date, s: '16:00', e: '17:00', topic: '', who: '', submit: true },
+  invalid:  { room: 3, date: NOW.date, s: '16:00', e: '15:30', topic: '方案讨论', who: '李娜', submit: true },
+  past:     { room: 3, date: NOW.date, s: '11:00', e: '12:00', topic: '方案讨论', who: '李娜', submit: true },
+  conflict: { room: 3, date: NOW.date, s: '15:30', e: '16:30', topic: '方案讨论', who: '李娜', submit: true },
+  multi:    { room: 1, date: NOW.date, s: '14:30', e: '16:30', topic: '方案讨论', who: '陈静', submit: true },
+  race:     { room: 6, date: NOW.date, s: '16:00', e: '16:30', topic: '电话会议', who: '李娜', submit: true },
+  neterror: { room: 6, date: NOW.date, s: '16:00', e: '16:30', topic: '电话会议', who: '李娜', submit: true },
+  success:  { room: 3, date: NOW.date, s: '16:00', e: '17:00', topic: '方案讨论', who: '李娜', submit: true }
+}[state] || {};
+$('room').value = preset.room; $('date').value = preset.date; $('s').value = preset.s;
+$('e').value = preset.e || fmt(toMin(preset.s) + STEP);
+$('topic').value = preset.topic; $('who').value = preset.who;
+if (preset.who && state === 'normal') $('whoHint').innerHTML = '已填入本设备上次用的名字，可以改。 <span class="tbd" title="待定规则 R4：本设备记住上次填写的预订人名字，下次自动填入">待定</span>';
+
+function counters() { $('c-topic').textContent = $('topic').value.length + '/50'; $('c-who').textContent = $('who').value.length + '/20'; }
+function dur() { var d = toMin($('e').value) - toMin($('s').value);
+  $('dur').innerHTML = d > 0 ? '共 ' + (d / 60) + ' 小时（' + (d / STEP) + ' 格）。一次可以连续订多格，不限时长 <span class="tbd" title="待定规则 R1：一次预订的最长时长">待定</span>' : ''; }
+['topic', 'who'].forEach(function (id) { $(id).oninput = counters; });
+$('s').onchange = function () { if (toMin($('e').value) <= toMin($('s').value)) $('e').value = fmt(Math.min(toMin($('s').value) + STEP, DAY_END)); dur(); };
+$('e').onchange = dur;
+counters(); dur();
+
+function clear() { $('msg').innerHTML = ''; ['f-topic', 'f-who', 'f-s', 'f-e', 'f-date'].forEach(function (id) { $(id).className = 'field'; }); $('err-topic').textContent = ''; $('err-who').textContent = ''; }
+
+function submit() {
+  clear();
+  var room = +$('room').value, date = $('date').value, s = toMin($('s').value), e = toMin($('e').value);
+  var topic = $('topic').value.trim(), who = $('who').value.trim(), miss = [];
+  if (!topic) { miss.push('会议主题'); $('f-topic').className = 'field invalid'; $('err-topic').textContent = '请填写会议主题'; }
+  if (!who) { miss.push('预订人'); $('f-who').className = 'field invalid'; $('err-who').textContent = '请填写预订人名字'; }
+  if (miss.length) { $('msg').innerHTML = '<div class="notice err">还缺少：' + miss.join('、') + '。填好后再提交。</div>'; return; }
+  if (e <= s) { $('f-s').className = $('f-e').className = 'field invalid';
+    $('msg').innerHTML = '<div class="notice err">结束时间必须晚于开始时间。现在是 ' + fmt(s) + ' 开始、' + fmt(e) + ' 结束，没有预订。</div>'; return; }
+  if (isPastSlot(date, s)) { $('f-s').className = 'field invalid'; $('f-date').className = 'field invalid';
+    $('msg').innerHTML = '<div class="notice err">' + dateLabel(date) + ' ' + fmt(s) + ' 这个时段已经过去，不能预订。请选现在之后的时段。<br><span class="small">（今天正在进行的这一格 14:00–14:30 仍可预订 <span class="tbd" title="待定规则 R2">待定</span>）</span></div>'; return; }
+  if (state === 'neterror') { $('msg').innerHTML = '<div class="notice err">网络出错，预订没有提交成功。你填的内容还在，请重试。</div>'; return; }
+  var hit = BOOKINGS.filter(function (b) { return b.room === room && b.date === date && !b.cancelled && toMin(b.s) < e && s < toMin(b.e); });
+  if (state === 'race') hit = [{ room: room, date: date, s: '16:00', e: '16:30', topic: '客户电话', who: '郑爽', race: true }];
+  if (hit.length) {
+    $('f-s').className = $('f-e').className = 'field invalid';
+    var h = '<div class="notice err"><b>' + (state === 'race' ? '晚了一步：' + esc(hit[0].who) + ' 刚刚订下了这个时段。' : '这个时段和已有的预订撞了，没有预订成功。') + '</b>' +
+      '<ul>' + hit.map(function (b) { return '<li><b>' + esc(b.who) + '</b> 订的「' + esc(b.topic) + '」，' + esc(roomName(b.room, ROOMS)) + ' ' + esc(dateLabel(b.date)) + ' ' + b.s + '–' + b.e + '</li>'; }).join('') + '</ul>' +
+      (hit.length > 1 ? '<div class="small" style="margin-top:6px">撞了多条时全部列出 <span class="tbd" title="待定规则 R3">待定</span></div>' : '') +
+      '<div style="margin-top:8px"><a class="btn sm" href="index.html?date=' + date + '&room=' + room + '">看这间会议室的空闲时段</a></div></div>';
+    $('msg').innerHTML = h; return;
+  }
+  $('main').innerHTML = '<div class="card" style="text-align:center;padding:32px 16px"><div style="font-size:40px">✅</div><h1>预订成功</h1>' +
+    '<p>' + esc(roomName(room, ROOMS)) + '<br>' + esc(dateLabel(date)) + ' ' + fmt(s) + '–' + fmt(e) + '<br>「' + esc(topic) + '」 · ' + esc(who) + '</p>' +
+    '<p class="small muted">这条预订记在本设备上：只能在本设备、本浏览器上取消；换设备或清除浏览器数据后不能再取消。</p>' +
+    '<div class="form-actions" style="justify-content:center"><a class="btn primary" href="index.html?date=' + date + '&room=' + room + '">回到日程</a><a class="btn" href="book.html">再订一间</a></div></div>';
+}
+$('f').onsubmit = function (ev) { ev.preventDefault(); submit(); };
+if (preset.submit) submit();
+</script>
+</body>
+</html>
