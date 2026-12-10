@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出会议室预订第一版编码计划：单服务 Node.js/Fastify + 原生前端（沿用原型）+ PostgreSQL 依赖（容器），按会议室行锁防撞车、服务端设备 Cookie 认定“本设备订的”、管理员口令为应用机密；接口契约与数据模型到字段级，可测性约定含只在 dev/test 开放的测试时钟；写出依赖声明、已用本地临时 PostgreSQL 实测的探测脚本、部署声明与开发者命令；无待决问题，不拆分。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/runtime/deployment.json",
+    "docs/dependencies.json",
+    "docs/deployment.json",
+    "scripts/probes/db-probe.sh"
+  ],
+  "narrowings": [
+    "FR-002 查看与预订不设日期上限：窄为 2000-01-01～9999-12-31，超出按日期无效提示；理由是日期以四位年份的 ISO 格式传递，且与浏览器日期选择的可用范围一致，实际使用不会触及。"
+  ]
+}

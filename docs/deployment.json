@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "web",
+      "description": "会议室预订网站：同一进程提供网页（静态文件）与 JSON 接口 /api/*，数据保存在依赖 db（PostgreSQL）中。",
+      "build": {
+        "context": ".",
+        "file": "Dockerfile"
+      },
+      "port": 8080,
+      "healthPath": "/healthz",
+      "exposed": true
+    }
+  ],
+  "testIdentities": [],
+  "operations": {
+    "errorLogRules": [
+      {
+        "name": "web-error-log",
+        "kind": "structured",
+        "field": "level",
+        "values": [
+          "error",
+          "fatal"
+        ],
+        "messageField": "msg",
+        "severity": "high"
+      }
+    ]
+  }
+}
