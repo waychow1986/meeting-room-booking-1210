@@ -1,0 +1,99 @@
+[
+  {
+    "created": [
+      [
+        50,
+        "09:00",
+        "09:30",
+        "started=true",
+        "cancellable=false"
+      ],
+      [
+        51,
+        "11:00",
+        "12:00",
+        "started=false",
+        "cancellable=true"
+      ],
+      [
+        52,
+        "13:00",
+        "13:30",
+        "started=false",
+        "cancellable=true"
+      ]
+    ]
+  },
+  {
+    "step": "09:10 点开进行中的我订的",
+    "dialog": "进行中\n会议室\nvt洽谈室\n时间\n4月7日 周日 09:00–09:30\n预订人\n吴九 本设备订的\n这条预订已经开始，不能取消。\n关闭",
+    "cancelBtn": 0
+  },
+  {
+    "step": "09:10 直接请求取消进行中",
+    "r": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "BOOKING_STARTED",
+          "message": "这条预订已经开始，不能取消"
+        }
+      }
+    }
+  },
+  {
+    "step": "时钟 10:59 时 11:00 预订的状态",
+    "b": [
+      {
+        "mine": true,
+        "started": false,
+        "cancellable": true
+      }
+    ]
+  },
+  {
+    "step": "时钟 11:00 时 11:00 预订的状态",
+    "b": [
+      {
+        "mine": true,
+        "started": true,
+        "cancellable": false
+      }
+    ]
+  },
+  {
+    "step": "11:00 点开 11:00 开始的我订的",
+    "dialog": "十一点会\n会议室\nvt洽谈室\n时间\n4月7日 周日 11:00–12:00\n预订人\n吴九 本设备订的\n这条预订已经开始，不能取消。\n关闭"
+  },
+  {
+    "step": "11:00 直接请求取消 11:00 开始的",
+    "r": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "BOOKING_STARTED",
+          "message": "这条预订已经开始，不能取消"
+        }
+      }
+    }
+  },
+  {
+    "step": "11:00 取消 13:00 的（未开始，对照）",
+    "r": 200
+  },
+  {
+    "step": "之后状态",
+    "b": [
+      [
+        50,
+        "09:00",
+        "active"
+      ],
+      [
+        51,
+        "11:00",
+        "active"
+      ]
+    ]
+  }
+]

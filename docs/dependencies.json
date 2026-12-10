@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 3,
+  "dependencies": [
+    {
+      "name": "db",
+      "kind": "postgresql",
+      "purpose": "保存会议室（含已删除）、预订记录（含已取消）与管理员会话，网站服务重启后不丢（规格 FR-029、AC11）；预订时按会议室行加锁做撞车判断，保证同一会议室不出现时间重叠的有效预订（FR-013、AC6）。需要 PostgreSQL 13 或更高版本，登录用户能在库中建表。",
+      "recommendation": {
+        "form": "container",
+        "reason": "项目还没有系统现状，也没有记录客户对云资源的偏好；这是公司内部的小网站，数据量很小，开源 PostgreSQL 以容器运行（带持久存储）是满足“重启不丢”与并发防撞车的最简单做法。运维也可以改为客户提供已有的 PostgreSQL。"
+      },
+      "realInstance": { "dev": true, "test": true },
+      "access": {
+        "fields": [
+          { "name": "ADDRESS", "purpose": "数据库地址，主机名:端口", "target": true, "example": "<主机名>:<端口>" },
+          { "name": "DATABASE", "purpose": "数据库名", "example": "<数据库名>" },
+          { "name": "USER", "purpose": "登录用户（需要在该库中建表的权限）", "example": "<用户名>" },
+          { "name": "PASSWORD", "purpose": "登录口令", "secret": true },
+          { "name": "SSL_MODE", "purpose": "连接是否走 TLS：disable、require（加密不校验证书）或 verify-full（加密并校验证书）", "example": "disable" }
+        ]
+      },
+      "probe": { "path": "scripts/probes/db-probe.sh" },
+      "container": {
+        "image": "postgres:16-bookworm",
+        "ports": [ { "name": "pg", "port": 5432 } ],
+        "health": { "port": "pg" },
+        "env": {
+          "POSTGRES_USER": "meeting",
+          "POSTGRES_DB": "meeting",
+          "POSTGRES_PASSWORD": "{{secret.DB_PASSWORD}}",
+          "PGDATA": "/var/lib/postgresql/data/pgdata"
+        },
+        "generatedSecrets": [ "DB_PASSWORD" ],
+        "storage": { "path": "/var/lib/postgresql/data", "sizeGi": 2 },
+        "runAs": { "user": 999, "group": 999 },
+        "connection": {
+          "ADDRESS": "{{host}}:{{port.pg}}",
+          "DATABASE": "meeting",
+          "USER": "meeting",
+          "PASSWORD": "{{secret.DB_PASSWORD}}",
+          "SSL_MODE": "disable"
+        }
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "name": "ADMIN_PASSWORD",
+      "purpose": "管理员口令：输入正确才能新增、修改、删除会议室（规格 FR-019～FR-022）。由运维设定，建议 16 位以上的随机字符；没有设定时任何人都不能进入会议室管理（A-9）。",
+      "environments": [ "dev", "test" ],
+      "required": true
+    },
+    {
+      "name": "TEST_CLOCK_TOKEN",
+      "purpose": "只在开发与测试环境提供的造数令牌：请求同时带上此令牌与指定的“现在”时，服务按指定时间判断已过去、已开始与口令暂停（用于 AC13、AC18、AC23 等需要特定时刻或要等 5 分钟的验收）。生产环境不得提供；不提供时服务完全忽略这些请求头。",
+      "environments": [ "dev", "test" ],
+      "required": true
+    }
+  ]
+}

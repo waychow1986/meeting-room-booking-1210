@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "写出会议室预订第一版规格：31 条功能需求（查看、预订防撞车、按设备取消、管理员口令与会议室维护、持久保存、手机）、意图 AC1～AC12 的补全口径与由人的答案补充的 AC13～AC24、覆盖表、16 个观感检查点、13 条假设；无待决问题。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/001-v1/spec.md"]
+}

@@ -1,0 +1,155 @@
+[
+  {
+    "step": "同一浏览器再次进入管理页（不输口令）",
+    "url": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/admin.html"
+  },
+  {
+    "step": "已是管理员时打开口令页",
+    "url": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/admin.html"
+  },
+  {
+    "step": "删除有未来预订的",
+    "dialog": "不能删除「vt大会议室」\n这间会议室还有 6 条未来预订，不能删除。等这些预订结束或被取消后再删除。\n知道了"
+  },
+  {
+    "step": "直接请求删除有未来预订的",
+    "r": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "ROOM_HAS_FUTURE_BOOKINGS",
+          "message": "还有 6 条未来预订，不能删除",
+          "futureBookings": 6
+        }
+      }
+    }
+  },
+  {
+    "step": "造过去预订",
+    "s": 201,
+    "id": 53
+  },
+  {
+    "step": "时钟 2301-05-01 12:00 管理页",
+    "rows": [
+      "名称\t能坐几个人\t未来预订\t\n操作",
+      "vt大会议室\t能坐 20 人\t没有未来预订\t修改 删除",
+      "vt小会议室A\t能坐 6 人\t没有未来预订\t修改 删除",
+      "vt洽谈室改\t能坐 8 人\t没有未来预订\t修改 删除",
+      "vt二二二二二二二二二二二二二二二二二二\t能坐 1 人\t没有未来预订\t修改 删除",
+      "vt九九九\t能坐 999 人\t没有未来预订\t修改 删除"
+    ]
+  },
+  {
+    "step": "删除没有未来预订的",
+    "dialog": "删除「vt九九九」？\n\n删除后首页不再显示这间会议室，也不能再预订。它过去的预订记录仍会保留。\n\n不删除\n确定删除"
+  },
+  {
+    "step": "不删除后仍在",
+    "still": true
+  },
+  {
+    "step": "确定删除后",
+    "toast": [
+      "已删除「vt九九九」"
+    ],
+    "listed": [
+      "vt大会议室",
+      "vt小会议室A",
+      "vt洽谈室改",
+      "vt二二二二二二二二二二二二二二二二二二"
+    ]
+  },
+  {
+    "step": "删除后首页数据",
+    "rooms": [
+      "vt大会议室",
+      "vt小会议室A",
+      "vt洽谈室改",
+      "vt二二二二二二二二二二二二二二二二二二"
+    ],
+    "bookings": 0
+  },
+  {
+    "step": "删除后直接预订",
+    "r": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "ROOM_NOT_FOUND",
+          "message": "这间会议室已不存在，不能预订"
+        }
+      }
+    }
+  },
+  {
+    "step": "删除后取消其过去预订（检查记录仍可被找到）",
+    "r": {
+      "status": 200,
+      "body": {
+        "booking": {
+          "id": 53,
+          "roomId": 32,
+          "roomName": "vt九九九",
+          "date": "2301-05-01",
+          "start": "10:00",
+          "end": "11:00",
+          "topic": "删除前的会",
+          "booker": "郑十",
+          "status": "cancelled",
+          "mine": true,
+          "started": false,
+          "cancellable": false,
+          "createdAt": "2026-12-10T03:06:41.359Z"
+        }
+      }
+    }
+  },
+  {
+    "step": "再建同名",
+    "r": 201
+  },
+  {
+    "step": "点退出管理后",
+    "url": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/"
+  },
+  {
+    "step": "退出后打开 admin.html",
+    "url": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/admin-login.html"
+  },
+  {
+    "step": "用退出前的 mr_admin 直接请求新增",
+    "r": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_ADMIN",
+          "message": "需要先输入管理员口令"
+        }
+      }
+    }
+  },
+  {
+    "step": "登录后 Cookie",
+    "ck": [
+      {
+        "name": "mr_device",
+        "expires": 1831432008.678566
+      },
+      {
+        "name": "mr_admin",
+        "expires": -1
+      }
+    ]
+  },
+  {
+    "step": "关闭浏览器再打开（只带持久 Cookie）进管理页",
+    "url": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/admin-login.html",
+    "session": {
+      "admin": false,
+      "configured": true,
+      "locked": false,
+      "retryAfterSeconds": 0
+    }
+  }
+]

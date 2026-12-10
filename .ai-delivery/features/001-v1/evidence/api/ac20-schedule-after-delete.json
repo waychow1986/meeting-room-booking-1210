@@ -1,0 +1,36 @@
+{
+  "status": 200,
+  "body": {
+    "date": "2301-05-01",
+    "today": "2301-05-01",
+    "isPast": false,
+    "now": {
+      "date": "2301-05-01",
+      "time": "09:00",
+      "minute": 540
+    },
+    "rooms": [
+      {
+        "id": 26,
+        "name": "vt大会议室",
+        "capacity": 20
+      },
+      {
+        "id": 27,
+        "name": "vt小会议室A",
+        "capacity": 6
+      },
+      {
+        "id": 28,
+        "name": "vt洽谈室改",
+        "capacity": 8
+      },
+      {
+        "id": 31,
+        "name": "vt二二二二二二二二二二二二二二二二二二",
+        "capacity": 1
+      }
+    ],
+    "bookings": []
+  }
+}

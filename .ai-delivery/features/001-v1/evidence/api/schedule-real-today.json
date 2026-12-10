@@ -1,0 +1,31 @@
+{
+  "status": 200,
+  "body": {
+    "date": "2026-12-10",
+    "today": "2026-12-10",
+    "isPast": false,
+    "now": {
+      "date": "2026-12-10",
+      "time": "11:00",
+      "minute": 660
+    },
+    "rooms": [
+      {
+        "id": 26,
+        "name": "vt大会议室",
+        "capacity": 20
+      },
+      {
+        "id": 27,
+        "name": "vt小会议室A",
+        "capacity": 6
+      },
+      {
+        "id": 28,
+        "name": "vt洽谈室",
+        "capacity": 4
+      }
+    ],
+    "bookings": []
+  }
+}

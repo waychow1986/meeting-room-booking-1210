@@ -1,0 +1,98 @@
+{
+  "requests": [
+    [
+      "GET rooms",
+      {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_ADMIN",
+            "message": "需要先输入管理员口令"
+          }
+        }
+      }
+    ],
+    [
+      "POST",
+      {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_ADMIN",
+            "message": "需要先输入管理员口令"
+          }
+        }
+      }
+    ],
+    [
+      "PUT",
+      {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_ADMIN",
+            "message": "需要先输入管理员口令"
+          }
+        }
+      }
+    ],
+    [
+      "DELETE",
+      {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_ADMIN",
+            "message": "需要先输入管理员口令"
+          }
+        }
+      }
+    ],
+    [
+      "伪造 mr_admin Cookie POST",
+      {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_ADMIN",
+            "message": "需要先输入管理员口令"
+          }
+        }
+      }
+    ]
+  ],
+  "roomsBefore": [
+    {
+      "id": 26,
+      "name": "vt大会议室",
+      "capacity": 20
+    },
+    {
+      "id": 27,
+      "name": "vt小会议室A",
+      "capacity": 6
+    },
+    {
+      "id": 28,
+      "name": "vt洽谈室",
+      "capacity": 4
+    }
+  ],
+  "roomsAfter": [
+    {
+      "id": 26,
+      "name": "vt大会议室",
+      "capacity": 20
+    },
+    {
+      "id": 27,
+      "name": "vt小会议室A",
+      "capacity": 6
+    },
+    {
+      "id": 28,
+      "name": "vt洽谈室",
+      "capacity": 4
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+[
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "home"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "home-tab-roomA"
+  },
+  {
+    "afterNext": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/?date=2301-07-03&room=27"
+  },
+  {
+    "afterToday": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/?date=2301-07-03"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "detail-other"
+  },
+  {
+    "bookUrl": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/?date=2301-07-03&room=27"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "book"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "book-missing"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "book-conflict"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "book-success"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "home-after-book"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "detail-mine"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "cancel-confirm"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "after-cancel"
+  },
+  {
+    "afterCancelMine": 0
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "login"
+  },
+  {
+    "adminUrl": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/admin.html"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "admin"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "add-errors"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "after-add"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "edit"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "cannot-delete"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "confirm-delete"
+  },
+  {
+    "scrollW": 375,
+    "innerW": 375,
+    "outside": [],
+    "smallFont": [],
+    "smallTargets": [
+      "A 113x26 订会议室预订"
+    ],
+    "screen": "after-delete"
+  },
+  {
+    "roomsAfter": [
+      [
+        "vt大会议室",
+        20
+      ],
+      [
+        "vt小会议室A",
+        6
+      ],
+      [
+        "vt洽谈室改",
+        8
+      ],
+      [
+        "vt二二二二二二二二二二二二二二二二二二",
+        1
+      ],
+      [
+        "vt九九九",
+        3
+      ],
+      [
+        "vt手机375",
+        7
+      ]
+    ]
+  }
+]

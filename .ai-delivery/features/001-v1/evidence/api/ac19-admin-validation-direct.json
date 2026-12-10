@@ -1,0 +1,128 @@
+[
+  {
+    "name": "",
+    "capacity": 5,
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "请填写名称。",
+        "fields": {
+          "name": "REQUIRED"
+        }
+      }
+    }
+  },
+  {
+    "name": "vtxxxxxxxxxxxxxxxxxxx",
+    "capacity": 5,
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "名称最多 20 个字。",
+        "fields": {
+          "name": "TOO_LONG"
+        }
+      }
+    }
+  },
+  {
+    "name": "vt洽谈室改",
+    "capacity": 5,
+    "status": 409,
+    "body": {
+      "error": {
+        "code": "ROOM_NAME_TAKEN",
+        "message": "已经有同名的会议室了，请换个名称",
+        "fields": {
+          "name": "DUPLICATE"
+        }
+      }
+    }
+  },
+  {
+    "name": "vtA",
+    "capacity": 0,
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "能坐几个人要填 1–999 的整数。",
+        "fields": {
+          "capacity": "INVALID_CAPACITY"
+        }
+      }
+    }
+  },
+  {
+    "name": "vtA",
+    "capacity": 1000,
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "能坐几个人要填 1–999 的整数。",
+        "fields": {
+          "capacity": "INVALID_CAPACITY"
+        }
+      }
+    }
+  },
+  {
+    "name": "vtA",
+    "capacity": 1.5,
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "能坐几个人要填 1–999 的整数。",
+        "fields": {
+          "capacity": "INVALID_CAPACITY"
+        }
+      }
+    }
+  },
+  {
+    "name": "vtA",
+    "capacity": -1,
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "能坐几个人要填 1–999 的整数。",
+        "fields": {
+          "capacity": "INVALID_CAPACITY"
+        }
+      }
+    }
+  },
+  {
+    "name": "vtA",
+    "capacity": "abc",
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "能坐几个人要填 1–999 的整数。",
+        "fields": {
+          "capacity": "INVALID_CAPACITY"
+        }
+      }
+    }
+  },
+  {
+    "name": "vtA",
+    "capacity": null,
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "能坐几个人要填 1–999 的整数。",
+        "fields": {
+          "capacity": "INVALID_CAPACITY"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "status": 200,
+  "body": {
+    "date": "2301-03-15",
+    "today": "2301-03-15",
+    "isPast": false,
+    "now": {
+      "date": "2301-03-15",
+      "time": "14:10",
+      "minute": 850
+    },
+    "rooms": [
+      {
+        "id": 26,
+        "name": "vt大会议室",
+        "capacity": 20
+      },
+      {
+        "id": 27,
+        "name": "vt小会议室A",
+        "capacity": 6
+      },
+      {
+        "id": 28,
+        "name": "vt洽谈室",
+        "capacity": 4
+      }
+    ],
+    "bookings": [
+      {
+        "id": 27,
+        "roomId": 26,
+        "roomName": "vt大会议室",
+        "date": "2301-03-15",
+        "start": "09:00",
+        "end": "10:30",
+        "topic": "产品周会",
+        "booker": "张伟",
+        "status": "active",
+        "mine": false,
+        "started": true,
+        "cancellable": false,
+        "createdAt": "2026-12-10T02:59:53.230Z"
+      },
+      {
+        "id": 30,
+        "roomId": 26,
+        "roomName": "vt大会议室",
+        "date": "2301-03-15",
+        "start": "16:00",
+        "end": "17:30",
+        "topic": "规划评审",
+        "booker": "李娜",
+        "status": "active",
+        "mine": true,
+        "started": false,
+        "cancellable": true,
+        "createdAt": "2026-12-10T02:59:53.293Z"
+      },
+      {
+        "id": 28,
+        "roomId": 27,
+        "roomName": "vt小会议室A",
+        "date": "2301-03-15",
+        "start": "14:00",
+        "end": "15:00",
+        "topic": "季度复盘",
+        "booker": "王芳",
+        "status": "active",
+        "mine": false,
+        "started": true,
+        "cancellable": false,
+        "createdAt": "2026-12-10T02:59:53.240Z"
+      }
+    ]
+  }
+}

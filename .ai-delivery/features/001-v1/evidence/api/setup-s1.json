@@ -1,0 +1,98 @@
+{
+  "rooms": {
+    "vt大会议室": 26,
+    "vt小会议室A": 27,
+    "vt洽谈室": 28
+  },
+  "bookings": [
+    {
+      "status": 201,
+      "body": {
+        "booking": {
+          "id": 27,
+          "roomId": 26,
+          "roomName": "vt大会议室",
+          "date": "2301-03-15",
+          "start": "09:00",
+          "end": "10:30",
+          "topic": "产品周会",
+          "booker": "张伟",
+          "status": "active",
+          "mine": true,
+          "started": false,
+          "cancellable": true,
+          "createdAt": "2026-12-10T02:59:53.230Z"
+        }
+      }
+    },
+    {
+      "status": 201,
+      "body": {
+        "booking": {
+          "id": 28,
+          "roomId": 27,
+          "roomName": "vt小会议室A",
+          "date": "2301-03-15",
+          "start": "14:00",
+          "end": "15:00",
+          "topic": "季度复盘",
+          "booker": "王芳",
+          "status": "active",
+          "mine": true,
+          "started": false,
+          "cancellable": true,
+          "createdAt": "2026-12-10T02:59:53.240Z"
+        }
+      }
+    },
+    {
+      "status": 201,
+      "body": {
+        "booking": {
+          "id": 29,
+          "roomId": 28,
+          "roomName": "vt洽谈室",
+          "date": "2301-03-16",
+          "start": "10:00",
+          "end": "11:00",
+          "topic": "次日面试",
+          "booker": "刘洋",
+          "status": "active",
+          "mine": true,
+          "started": false,
+          "cancellable": true,
+          "createdAt": "2026-12-10T02:59:53.248Z"
+        }
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "SLOT_PAST",
+          "message": "这个时段已经过去，不能预订"
+        }
+      }
+    },
+    {
+      "status": 201,
+      "body": {
+        "booking": {
+          "id": 30,
+          "roomId": 26,
+          "roomName": "vt大会议室",
+          "date": "2301-03-15",
+          "start": "16:00",
+          "end": "17:30",
+          "topic": "规划评审",
+          "booker": "李娜",
+          "status": "active",
+          "mine": true,
+          "started": false,
+          "cancellable": true,
+          "createdAt": "2026-12-10T02:59:53.293Z"
+        }
+      }
+    }
+  ]
+}

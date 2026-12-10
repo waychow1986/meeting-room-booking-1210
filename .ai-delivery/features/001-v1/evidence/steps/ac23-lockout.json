@@ -1,0 +1,98 @@
+[
+  {
+    "attempt": 1,
+    "alert": [
+      "口令不对，请重新输入。"
+    ],
+    "inputDisabled": false,
+    "btnDisabled": false
+  },
+  {
+    "attempt": 2,
+    "alert": [
+      "口令不对，请重新输入。"
+    ],
+    "inputDisabled": false,
+    "btnDisabled": false
+  },
+  {
+    "attempt": 3,
+    "alert": [
+      "口令不对，请重新输入。再输错 2 次将暂停 5 分钟。"
+    ],
+    "inputDisabled": false,
+    "btnDisabled": false
+  },
+  {
+    "attempt": 4,
+    "alert": [
+      "口令不对，请重新输入。再输错 1 次将暂停 5 分钟。"
+    ],
+    "inputDisabled": false,
+    "btnDisabled": false
+  },
+  {
+    "attempt": 5,
+    "alert": [
+      "连续输错 5 次，请 5 分钟后再试。"
+    ],
+    "inputDisabled": true,
+    "btnDisabled": true
+  },
+  {
+    "step": "刷新后",
+    "inputDisabled": true,
+    "text": [
+      "连续输错 5 次，请 5 分钟后再试。"
+    ]
+  },
+  {
+    "step": "暂停中直接提交正确口令",
+    "r": {
+      "status": 429,
+      "body": {
+        "error": {
+          "code": "LOCKED",
+          "message": "连续输错 5 次，请 5 分钟后再试",
+          "retryAfterSeconds": 300
+        }
+      }
+    }
+  },
+  {
+    "step": "4分59秒后 session",
+    "s": {
+      "admin": false,
+      "configured": true,
+      "locked": true,
+      "retryAfterSeconds": 1
+    },
+    "r": {
+      "status": 429,
+      "body": {
+        "error": {
+          "code": "LOCKED",
+          "message": "连续输错 5 次，请 5 分钟后再试",
+          "retryAfterSeconds": 1
+        }
+      }
+    }
+  },
+  {
+    "step": "暂停期间另一设备输对",
+    "r": 204
+  },
+  {
+    "step": "5分钟后 session",
+    "s": {
+      "admin": false,
+      "configured": true,
+      "locked": false,
+      "retryAfterSeconds": 0
+    }
+  },
+  {
+    "step": "5分钟后页面输对",
+    "url": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/admin.html"
+  }
+]
