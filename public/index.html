@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会议室预订 · 日程</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/js/index.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">订</span>会议室预订</a>
+  <span class="spacer"></span>
+  <a class="btn primary sm" id="bookBtn" href="/book.html">＋ 预订</a>
+</div></header>
+
+<main class="wrap">
+  <div class="datebar">
+    <h1 class="date-title m0" id="dateTitle">日程</h1>
+    <a class="btn sm" id="prevDay" href="/">‹ 前一天</a>
+    <a class="btn sm" id="todayBtn" href="/">今天</a>
+    <a class="btn sm" id="nextDay" href="/">后一天 ›</a>
+    <input type="date" id="datePick" aria-label="选择日期" min="2000-01-01" max="9999-12-31">
+  </div>
+  <div id="pastNote"></div>
+  <div class="legend" aria-label="图例">
+    <span><i class="lg-free"></i>空着（点一下预订）</span>
+    <span><i class="lg-booked"></i>被订了</span>
+    <span><i class="lg-mine"></i>本设备订的</span>
+    <span><i class="cell-past"></i>已过去，不能订</span>
+    <span><b class="now-tag">—</b> 现在</span>
+  </div>
+  <div id="content"><div class="loading"><span class="spinner"></span>正在加载日程…</div></div>
+</main>
+
+<footer class="footer">
+  <a href="/admin-login.html">会议室管理</a>
+  <div class="sub">只能取消在本设备、本浏览器上订的预订；换设备或清除浏览器数据后不能再取消。</div>
+</footer>
+</body>
+</html>

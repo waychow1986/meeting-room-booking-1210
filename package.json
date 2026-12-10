@@ -1,0 +1,30 @@
+{
+  "name": "meeting-room-booking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "会议室预订：公司内部查看空闲、预订与取消会议室的小网站",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "lint": "eslint .",
+    "build": "node scripts/check-syntax.mjs",
+    "test:unit": "node --test \"test/unit/**/*.test.js\"",
+    "test:integration": "node --test --test-concurrency=1 \"test/integration/**/*.test.js\"",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.8",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.65.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
+}

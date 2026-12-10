@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会议室预订 · 管理员口令</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/js/admin-login.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">订</span>会议室预订</a>
+  <span class="spacer"></span>
+  <a class="btn sm" href="/">返回日程</a>
+</div></header>
+
+<main class="wrap">
+  <div class="form login">
+    <h1>会议室管理</h1>
+    <p class="muted">新增、修改、删除会议室需要管理员口令。普通同事不需要进入这里，查看和预订请回到日程。</p>
+    <div id="msg"></div>
+    <form class="card" id="f" novalidate>
+      <div class="field" id="f-pw">
+        <label for="pw">管理员口令</label>
+        <input type="password" id="pw" name="password" autocomplete="current-password" aria-describedby="msg">
+      </div>
+      <button type="submit" class="btn primary block" id="go">进入管理</button>
+      <p class="small muted note-bottom">进入后，在关闭浏览器之前都不用再输口令；用完可以点“退出管理”。</p>
+    </form>
+  </div>
+</main>
+</body>
+</html>

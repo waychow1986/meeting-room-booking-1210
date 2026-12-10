@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会议室预订 · 会议室管理</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">订</span>会议室预订</a>
+  <span class="admin-flag">管理员</span>
+  <span class="spacer"></span>
+  <a class="btn sm" href="/">看日程</a>
+  <button type="button" class="btn sm ghost" id="logout">退出管理</button>
+</div></header>
+
+<main class="wrap narrow">
+  <div class="page-head">
+    <h1>会议室管理</h1>
+    <button type="button" class="btn primary" id="addBtn" aria-label="新增会议室">＋ 新增会议室</button>
+  </div>
+  <div id="msg"></div>
+  <div id="content"><div class="loading"><span class="spinner"></span>正在加载…</div></div>
+  <p class="small muted mt12">首页按这里的顺序（新增的先后）显示会议室。<br>
+  修改名称或能坐几个人，不影响已有的预订。删除后，这间会议室过去的预订记录仍保留，首页不再显示它。</p>
+</main>
+</body>
+</html>

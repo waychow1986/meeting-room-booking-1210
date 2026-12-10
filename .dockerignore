@@ -1,0 +1,10 @@
+node_modules
+.git
+.ai-delivery
+test
+e2e
+test-results
+playwright-report
+docs
+scripts
+*.md

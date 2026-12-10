@@ -49,6 +49,8 @@
 | 16 | `Dockerfile` | `node:24-bookworm-slim`；`npm ci --omit=dev`；复制 `src/`、`public/`；`USER 10001`；`EXPOSE 8080`；`CMD ["node","src/server.js"]` | 部署声明 |
 | 17 | `README.md` | 追加本地运行与测试方法（不写任何连接信息或口令取值） | 开发者命令 |
 
+实现时的文件拆分调整（非实质，实现报告已写明）：第 5、6 步另拆出 `src/security.js`（摘要、随机值、常量时间比较）、`src/errors.js`（统一错误响应）、`src/bookingView.js`（预订行 → `Booking` 对象）、`src/lockout.js`（口令暂停计数）；另加 `public/404.html`、`test/integration/helpers.js`、`e2e/layout.js`（手机布局检查）。
+
 ## 3. 接口契约
 
 接口契约写在本节（项目还没有系统现状）；实现时以本节为准，实现报告列出与本节的任何差异。所有接口在同一来源下，JSON 编码为 UTF-8；时间一律是办公室本地时间（`Asia/Shanghai`）的字符串。
