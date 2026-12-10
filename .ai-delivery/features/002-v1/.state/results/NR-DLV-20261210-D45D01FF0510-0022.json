@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "已按分支代码更新系统现状：记录首页“我今天的预订”（index.html 容器、myToday.js、index.js 的渲染与跳转、样式）、GET /api/schedule 新增 myToday 字段、新增的单元/集成/端到端测试与 Playwright 手机项目的匹配范围、冒烟集现状，并修正行号出处；其余部分保持原样。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}

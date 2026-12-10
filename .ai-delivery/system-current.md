@@ -1,8 +1,11 @@
 # 系统现状
 
-本文件只记录仓库代码中已有的事实，每条注明出处（仓库相对路径与行号或段落）。依据：交付 DLV-20261210-3DF318D0D5D1 第 1 版发布后的分支代码（提交 e92f311 之上）。设计、评审与测试以本文件为现状依据；与代码不一致时以代码为准。
+本文件只记录仓库代码中已有的事实，每条注明出处（仓库相对路径与行号或段落）。依据：交付 DLV-20261210-D45D01FF0510 第 1 版发布前的交付分支代码（提交 0027312）。设计、评审与测试以本文件为现状依据；与代码不一致时以代码为准。
 
-最近一次更新：交付 DLV-20261210-3DF318D0D5D1 V1（Feature 目录 `.ai-delivery/features/001-v1/`）新建本系统，本文件为首次建立。
+更新记录：
+
+- 交付 DLV-20261210-3DF318D0D5D1 V1（Feature 目录 `.ai-delivery/features/001-v1/`）新建本系统，本文件首次建立。
+- 交付 DLV-20261210-D45D01FF0510 V1（Feature 目录 `.ai-delivery/features/002-v1/`）：首页顶部新增“我今天的预订”，`GET /api/schedule` 增加字段 `myToday`。本次改动涉及 3.2、3.3、第 4 节端到端配置、6.3、第 8 节“时间”“本设备”“跨站请求”、第 10 节。
 
 ## 1. 系统概览
 
@@ -56,21 +59,31 @@
 
 | 地址 | 文件 | 内容 | 出处 |
 |---|---|---|---|
-| `/`、`/index.html` | `public/index.html`、`public/js/index.js` | 日程首页：日期切换、桌面网格与手机视图、预订详情与取消；地址参数 `date`、`room` | `public/js/index.js:13,122-130,172,209` |
+| `/`、`/index.html` | `public/index.html`、`public/js/index.js` | 日程首页：顶部“我今天的预订”（见 3.2.1）、日期切换、桌面网格与手机视图、预订详情与取消；地址参数 `date`、`room` | `public/index.html:19`；`public/js/index.js:17,120-153,156-199,236,263` |
 | `/book.html` | `public/book.html`、`public/js/book.js` | 预订页；地址参数 `room`、`date`、`start`（也接受 `s`） | `public/js/book.js:78-82,168,211-220` |
 | `/admin-login.html` | `public/admin-login.html`、`public/js/admin-login.js` | 管理员口令页；已是管理员时跳到 `/admin.html` | `public/js/admin-login.js:22-57` |
 | `/admin.html` | `public/admin.html`、`public/js/admin.js` | 会议室管理（列表、新增、修改、删除、退出管理）；不是管理员时跳到 `/admin-login.html` | `public/js/admin.js:7,26,79,118,148` |
 | 其他不存在的页面 | `public/404.html` | 简单 404 页，链接回日程 | `public/404.html`；`src/app.js:59-62` |
+| — | `public/js/myToday.js` | 纯函数 `myTodayHtml({ today, date, items, expanded })` 生成“我今天的预订”这块的 HTML（不访问 `document`，可在 Node 中单元测试）；常量 `MT_FOLD = 4` | `public/js/myToday.js:1-34` |
 | — | `public/js/common.js` | 公共函数：`api()`（fetch 封装）、转义 `esc`、日期标签、Toast、弹窗 `openDialog`/`closeDialog`；常量 `STEP=30`、`DAY_START=480`、`DAY_END=1200` | `public/js/common.js` |
-| — | `public/styles.css` | 全部样式；手机布局断点 `@media (max-width: 640px)` | `public/styles.css:182` |
+| — | `public/styles.css` | 全部样式；手机布局断点 `@media (max-width: 640px)`；“我今天的预订”样式（`.my-today`、`.mt-*`）与跳转闪框（`.jump-hl`）在文件末尾 | `public/styles.css:182,214-249` |
+
+#### 3.2.1 首页“我今天的预订”
+
+- 位置：`<main>` 内、日期栏之上的容器 `#myToday`。（出处：`public/index.html:19`）
+- 数据：每次首页取数（`load()`：打开或刷新、`?date=` 页面、点“重试”、取消成功或失败后的重新加载）都用同一次 `GET /api/schedule` 响应中的 `myToday` 渲染这块；响应没有 `myToday` 或不是数组时按空处理。取数开始时先清空这块，取数失败（显示“日程没有加载出来”）时不显示；只采用最后一次发出的取数结果（`loadSeq`）。页面开着不刷新时不自动更新。（出处：`public/js/index.js:120-153,233-250`）
+- 显示：没有条目时这块输出为空（无标题、无空白框）；有条目时为 `<section class="my-today" aria-labelledby="mtTitle">`，标题“我今天的预订”，标题行“今天的日期标签 · N 条还没结束”，正在看别的日期时追加“· 你正在看 X，点一条回到今天的日程”。每条是一个按钮（`data-jump-id`），显示时间段“开始–结束”、会议室名称、主题，已开始的带“进行中”标记；读屏名称为“会议室 时间段 主题[ 进行中]，在日程表中查看”；用户内容经 `esc` 转义。（出处：`public/js/myToday.js:7-34`）
+- 折叠：超过 4 条（`MT_FOLD`）时第 5 条起隐藏，显示“展开其余 N 条”/“收起”按钮（`aria-expanded`），点后焦点留在该按钮；每次重新取数后恢复为折叠。（出处：`public/js/myToday.js:5,26-33`；`public/js/index.js:149,187-195`）
+- 点一条（`jumpTo`）：正在看别的日期时先 `history.pushState` 到 `/?date=今天` 并重新取数（浏览器后退触发 `popstate` 时整页重新加载，回到原日期）；在今天的 `bookings` 中找不到该预订时只显示今天、不定位。手机（`matchMedia('(max-width: 640px)')`）切换会议室页签到该预订的会议室（地址改为 `/?date=…&room=…`），定位到该时段格；桌面定位到网格中的预订卡片。目标用 `scrollIntoView({ block: 'center', inline: 'center' })` 滚入可视区域（用户设置“减少动态效果”时不平滑滚动），获得焦点，并加约 2 秒的闪框 `.jump-hl`；不打开详情。（出处：`public/js/index.js:18-19,156-185,199`；`public/styles.css:235-239`）
+- 样式：桌面条目按 `minmax(300px, 1fr)` 自动排列，手机单列、主题完整换行、条目最小高 52px。（出处：`public/styles.css:214-249`）
 
 ### 3.3 测试与脚本
 
 | 路径 | 内容 | 出处 |
 |---|---|---|
-| `test/unit/` | `time.test.js`、`validate.test.js` | 目录内容 |
-| `test/integration/` | `schedule`、`bookings`、`admin`、`persistence`、`logging` 五组，对真实 PostgreSQL；`helpers.js` 每次建独立 schema `it_<随机>`、结束时删除，用 `app.inject()` 调接口 | `test/integration/helpers.js:1-63` |
-| `e2e/` | `schedule`、`booking`、`concurrency`、`cancel`、`admin`、`security`、`mobile` 七组 Playwright 用例；`helpers.js` 公共函数，`layout.js` 手机布局检查 | 目录内容；`e2e/helpers.js` |
+| `test/unit/` | `time.test.js`、`validate.test.js`、`myToday.test.js`（`public/js/myToday.js` 的纯函数） | 目录内容；`test/unit/myToday.test.js` |
+| `test/integration/` | `schedule`、`bookings`、`admin`、`persistence`、`logging`、`my-today` 六组，对真实 PostgreSQL；`helpers.js` 每次建独立 schema `it_<随机>`、结束时删除，用 `app.inject()` 调接口 | `test/integration/helpers.js:1-63` |
+| `e2e/` | `schedule`、`booking`、`concurrency`、`cancel`、`admin`、`security`、`mobile`、`my-today`（桌面）、`my-today.mobile`（手机）九组 Playwright 用例；`helpers.js` 公共函数，`layout.js` 手机布局检查 | 目录内容；`e2e/helpers.js` |
 | `scripts/check-syntax.mjs` | 构建检查：对 `src`、`public/js`、`test`、`e2e`、`scripts` 下全部 `.js/.mjs` 执行 `node --check`，并确认 `src/schema.sql`、四个页面、`styles.css`、`Dockerfile` 存在 | `scripts/check-syntax.mjs:6-7` |
 | `scripts/probes/db-probe.sh` | 依赖 `db` 的探测脚本：用 Python 按 PostgreSQL 线协议登录并执行 SELECT，结果写入 `$AIDH_PROBE_RESULT`，不输出机密 | `scripts/probes/db-probe.sh:1-8` |
 
@@ -89,7 +102,7 @@
 端到端测试配置（`playwright.config.js`）：
 
 - 地址取 `AIDH_SERVICE_WEB_URL`，没有时用 `http://localhost:8080`。（出处：`playwright.config.js:4`）
-- 两个项目：`desktop`（1280×800，不含 `mobile.spec.js`）与 `mobile`（375×667、`isMobile`、`hasTouch`，只跑 `mobile.spec.js`）；`fullyParallel`、4 个 worker、不重试；`locale: zh-CN`、`timezoneId: Asia/Shanghai`。（出处：`playwright.config.js:6-39`）
+- 两个项目：`desktop`（1280×800，排除文件名匹配 `/mobile\.spec\.js/` 的文件）与 `mobile`（375×667、`isMobile`、`hasTouch`，只跑文件名匹配 `/mobile\.spec\.js/` 的文件，即 `mobile.spec.js` 与 `my-today.mobile.spec.js`）；`fullyParallel`、4 个 worker、不重试；`locale: zh-CN`、`timezoneId: Asia/Shanghai`。（出处：`playwright.config.js:6-39`）
 - 输出目录：有 `TMPDIR` 时为 `$TMPDIR/pw-results`，否则 `test-results`。（出处：`playwright.config.js:14`）
 - 端到端用例需要 `AIDH_SECRET_ADMIN_PASSWORD` 与 `AIDH_SECRET_TEST_CLOCK_TOKEN`；每个用例自建名为 `e2e-<8 位十六进制>` 的会议室并自行清理。（出处：`e2e/helpers.js:5-14,50`；`README.md`“本地开发与测试”）
 
@@ -147,7 +160,7 @@
 | 方法与路径 | 请求 | 成功响应 | 错误 | 出处 |
 |---|---|---|---|---|
 | `GET /healthz` | — | `200 {"status":"ok"}`（`SELECT 1` 成功） | `503 {"status":"unavailable"}` | `src/app.js:64-72` |
-| `GET /api/schedule?date=` | `date` 省略或为空时为今天 | `200 { date, today, isPast, now, rooms: Room[], bookings: Booking[] }`；`rooms` 为未删除的会议室按 `id` 升序；`bookings` 为当天未删除会议室上的有效预订，按会议室、开始时间排序 | `400 INVALID_DATE` | `src/routes/schedule.js:10-30` |
+| `GET /api/schedule?date=` | `date` 省略或为空时为今天 | `200 { date, today, isPast, now, rooms: Room[], bookings: Booking[], myToday: Booking[] }`；`rooms` 为未删除的会议室按 `id` 升序；`bookings` 为所请求日期未删除会议室上的有效预订，按会议室、开始时间排序；`myToday` 为本设备（设备 Cookie 摘要）在今天（与 `date` 无关）、未删除会议室上、有效且结束时间晚于“现在”（`end_min > now.minute`，进行中的也算）的预订，按开始时间、再按会议室 `id` 排序，没有时为 `[]`（请求未带合法设备 Cookie 时必为 `[]`） | `400 INVALID_DATE` | `src/routes/schedule.js:10-37` |
 | `GET /api/rooms` | — | `200 { now, serverTime, rooms: Room[], lastBookerName }`；`serverTime` 为真实服务器时间；`lastBookerName` 为本设备最近一条预订（含后来取消的）的预订人名字，没有为 `null` | — | `src/routes/schedule.js:32-43` |
 | `POST /api/bookings` | `{ roomId: number, date, start, end, topic, booker }` | `201 { booking: Booking }` | 见 6.4 | `src/routes/bookings.js:11-38` |
 | `POST /api/bookings/:id/cancel` | `{}` | `200 { booking: Booking }`（`status: "cancelled"`） | 见 6.5 | `src/routes/bookings.js:40-56` |
@@ -191,16 +204,16 @@
 
 ## 8. 约定
 
-- **时间**：服务端是“现在”“今天”的唯一来源，按 `OFFICE_TIME_ZONE`（默认 `Asia/Shanghai`）计算；接口都返回 `now`，前端据此判断今天与已过去。（出处：`src/time.js:20-24`；`src/routes/schedule.js:11,26`）
+- **时间**：服务端是“现在”“今天”的唯一来源，按 `OFFICE_TIME_ZONE`（默认 `Asia/Shanghai`）计算；接口都返回 `now`，前端据此判断今天与已过去。（出处：`src/time.js:20-24`；`src/routes/schedule.js:11,30,32`）
 - **“已开始”**：开始时间不晚于“现在”即算已开始（等于也算）。“已过去的格”：该格结束时间不晚于“现在”。（出处：`src/time.js:60-70`）
 - **字数**：按 Unicode 码点计（JS `[...s].length`、PostgreSQL `char_length`），先去掉前后空白。（出处：`src/validate.js:9,13-20`；`src/schema.sql:4,18-19`）
-- **本设备**：“我订的”、能否取消、口令错误计数都按设备 Cookie 摘要判断；换设备或清除 Cookie 后不再是同一设备。（出处：`src/bookingView.js:8`；`src/routes/bookings.js:48`；`src/routes/admin.js:40`）
+- **本设备**：“我订的”、能否取消、首页“我今天的预订”、口令错误计数都按设备 Cookie 摘要判断；换设备或清除 Cookie 后不再是同一设备。（出处：`src/bookingView.js:8`；`src/routes/bookings.js:48`；`src/routes/schedule.js:24,26`；`src/routes/admin.js:40`）
 - **管理员口令**：常量时间比较；连续输错 5 次起本设备暂停 5 分钟（期间一律 429），暂停结束后次数清零，输对清零；计数表最多 10000 项。（出处：`src/security.js:8-11`；`src/lockout.js:1-35`；`src/routes/admin.js:38-52`）
 - **日志**：JSON 一行一条，`level` 为文字；请求只记方法与不含查询串的路径，响应只记状态码，错误只记类型与 `code`（如 SQLSTATE），不记请求体、请求头和错误消息；业务日志只记 id（`roomId`、`bookingId`），不记主题、预订人、口令。（出处：`src/logger.js:1-14`；`src/routes/bookings.js:36,54`；`src/routes/admin.js:48,56,89,107,127`）
 - **启动失败输出**：配置错误只输出缺少的变量名，其他错误只输出类型。（出处：`src/server.js:34-38`）
 - **错误文案**：接口错误 `message` 为面向用户的中文说明，不含内部细节。（出处：`src/routes/*.js` 中的 `ApiError`；`src/app.js:49-57`）
 - **前端安全**：用户内容以转义或文字方式插入页面；页面不写内联脚本（脚本都是 `/js/*.js` 模块），与 CSP `default-src 'self'` 一致。（出处：`public/js/common.js:8` `esc`；`public/*.html`）
-- **跨站请求**：两个 Cookie 都是 `SameSite=Strict`，写请求只接受 JSON（取消、删除、退出也带 `{}` 体）。（出处：`src/device.js:15`；`src/routes/admin.js:55`；`src/app.js:41-46`；`public/js/index.js:172`、`public/js/admin.js:118,148`）
+- **跨站请求**：两个 Cookie 都是 `SameSite=Strict`，写请求只接受 JSON（取消、删除、退出也带 `{}` 体）。（出处：`src/device.js:15`；`src/routes/admin.js:55`；`src/app.js:41-46`；`public/js/index.js:236`、`public/js/admin.js:118,148`）
 - **代码风格**：ESLint 推荐规则，服务端与测试按 Node 全局变量、`public/js` 按浏览器全局变量检查。（出处：`eslint.config.js`）
 
 ## 9. 只供测试的入口与开关
@@ -211,7 +224,7 @@
 
 ## 10. 冒烟集
 
-仓库中还没有 `.ai-delivery/smoke/`（冒烟集由平台在第 12 步写入）。（出处：仓库内容；`.ai-delivery/features/001-v1/reports/implementation.md`“冒烟用例更新：无”）
+冒烟集清单 `.ai-delivery/smoke/index.json`（平台维护）中有 1 个用例：`SMK-001`“预订主路径：选格预订、缺项、撞车、成功后首页显示”，命令 `npm ci && npm run test:e2e -- e2e/booking.spec.js`，来源交付 DLV-20261210-3DF318D0D5D1。本次交付没有新增或修改冒烟用例。（出处：`.ai-delivery/smoke/index.json`；`.ai-delivery/features/002-v1/reports/implementation.md`“冒烟用例更新：无”）
 
 ## 11. 与其他文档不一致或需留意之处（照实记录，未改动）
 
