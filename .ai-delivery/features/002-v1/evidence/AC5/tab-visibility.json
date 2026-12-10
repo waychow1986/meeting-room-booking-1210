@@ -1,0 +1,32 @@
+{
+  "before": {
+    "selected": "false",
+    "tabLeft": 2898,
+    "tabRight": 3034,
+    "stripLeft": 12,
+    "stripRight": 363,
+    "stripScrollLeft": 0,
+    "horizontallyVisible": false,
+    "tabTop": 384
+  },
+  "afterTap": {
+    "selected": "true",
+    "tabLeft": 227,
+    "tabRight": 363,
+    "stripLeft": 12,
+    "stripRight": 363,
+    "stripScrollLeft": 2671,
+    "horizontallyVisible": true,
+    "tabTop": -251
+  },
+  "afterScrollUp": {
+    "selected": "true",
+    "tabLeft": 227,
+    "tabRight": 363,
+    "stripLeft": 12,
+    "stripRight": 363,
+    "stripScrollLeft": 2671,
+    "horizontallyVisible": true,
+    "tabTop": 0
+  }
+}

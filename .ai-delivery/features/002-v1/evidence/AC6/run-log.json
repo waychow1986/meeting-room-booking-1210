@@ -1,0 +1,97 @@
+{
+  "steps": [
+    {
+      "step": "d1440 打开首页",
+      "info": [
+        "10:00–11:00vtX0390eea | 要取消第一条d1440 | 在表中查看 ›",
+        "11:00–12:00vtX1390eea | 要取消第二条d1440 | 在表中查看 ›"
+      ],
+      "head": "我今天的预订\n8月11日 周二 · 2 条还没结束"
+    },
+    {
+      "step": "d1440 取消“要取消第一条d1440”后",
+      "head": "我今天的预订\n8月11日 周二 · 1 条还没结束",
+      "items": [
+        "11:00–12:00vtX1390eea | 要取消第二条d1440 | 在表中查看 ›"
+      ],
+      "hasTitleText": true,
+      "container": 619,
+      "apiMyToday": [
+        171
+      ],
+      "apiBookingsHasIt": false
+    },
+    {
+      "step": "d1440 取消“要取消第二条d1440”后",
+      "head": null,
+      "items": [],
+      "hasTitleText": false,
+      "container": 0,
+      "apiMyToday": [],
+      "apiBookingsHasIt": false
+    },
+    {
+      "step": "m390 打开首页",
+      "info": [
+        "13:00–14:00vtX0390eea | 要取消第一条m390 | ›",
+        "15:00–16:00vtX1390eea | 要取消第二条m390 | ›"
+      ],
+      "head": "我今天的预订\n8月11日 周二 · 2 条还没结束"
+    },
+    {
+      "step": "m390 取消“要取消第一条m390”后",
+      "head": "我今天的预订\n8月11日 周二 · 1 条还没结束",
+      "items": [
+        "15:00–16:00vtX1390eea | 要取消第二条m390 | ›"
+      ],
+      "hasTitleText": true,
+      "container": 616,
+      "apiMyToday": [
+        173
+      ],
+      "apiBookingsHasIt": false
+    },
+    {
+      "step": "m390 取消“要取消第二条m390”后",
+      "head": null,
+      "items": [],
+      "hasTitleText": false,
+      "container": 0,
+      "apiMyToday": [],
+      "apiBookingsHasIt": false
+    }
+  ],
+  "ac7": {
+    "start": {
+      "h1": "8月11日 周二 今天",
+      "url": "/"
+    },
+    "next": {
+      "h1": "8月12日 周三",
+      "url": "/?date=2111-08-12"
+    },
+    "prev": {
+      "h1": "8月10日 周一",
+      "url": "/?date=2111-08-10"
+    },
+    "today": {
+      "h1": "8月11日 周二 今天",
+      "url": "/?date=2111-08-11"
+    },
+    "picker": {
+      "h1": "8月20日 周四",
+      "url": "/?date=2111-08-20"
+    },
+    "invalid": {
+      "h1": "8月11日 周二 今天",
+      "url": "/?date=not-a-date"
+    },
+    "blockBeforeBooking": 0,
+    "freeLinkCount": 0,
+    "bookUrl": {
+      "h1": "预订会议室",
+      "url": "/book.html?room=109&date=2111-08-11&start=14:00"
+    },
+    "bookForm": "预订会议室\n会议室\nvt大会议室（能坐 20 人）\nvt小会议室A（能坐 6 人）\nvt洽谈室改（能坐 8 人）\nvt二二二二二二二二二二二二二二二二二二（能坐 1 人）\nvt九九九（能坐 3 人）\nvtA甲c8ecac（能坐 6 人）\nvtB乙c8ecac（能坐 8 人）\nvtC丙c8ecac（能坐 4 人）\nvtA甲6e4a2f（能坐 6 人）\nvtB乙6e4a2f（能坐 8 人）\nvtC丙6e4a2f（能坐 4 人）\nvtA改名360898（能坐 6 人）\nvtB乙360898（能坐 8 人）\nvtN8d0153（能坐 6 人）\nvtJ0579531（能坐 5 人）\nvtJ1579531（能坐 5 人）\nvtJ2579531（能坐 5 人）\nvtM03db766（能坐 5 人）\nvtM13db766（能坐 5 人）\nvtM23db766（能坐 5 人）\nvtX0390eea（能坐 6"
+  }
+}

@@ -1,0 +1,1287 @@
+{
+  "steps": [
+    {
+      "step": "AC1 设备one 在 2111-04-07 10:00 预订两条",
+      "o1": [
+        "vtB乙360898",
+        "15:30",
+        "16:30",
+        "客户电话会"
+      ],
+      "o2": [
+        "vtA甲360898",
+        "13:00",
+        "14:00",
+        "项目周会"
+      ]
+    },
+    {
+      "step": "AC1 打开 / （1280x800）",
+      "info": {
+        "containerHTMLLength": 1010,
+        "hasTitleText": true,
+        "head": "我今天的预订\n4月7日 周二 · 2 条还没结束",
+        "items": [
+          {
+            "visible": true,
+            "text": "13:00–14:00vtA甲360898 | 项目周会 | 在表中查看 ›",
+            "aria": "vtA甲360898 13:00–14:00 项目周会，在日程表中查看",
+            "title": "项目周会",
+            "rect": {
+              "x": 74,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          },
+          {
+            "visible": true,
+            "text": "15:30–16:30vtB乙360898 | 客户电话会 | 在表中查看 ›",
+            "aria": "vtB乙360898 15:30–16:30 客户电话会，在日程表中查看",
+            "title": "客户电话会",
+            "rect": {
+              "x": 455,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          }
+        ],
+        "more": null,
+        "sectionRect": {
+          "x": 56,
+          "y": 71,
+          "w": 1168,
+          "h": 118
+        },
+        "datebarRect": {
+          "x": 56,
+          "y": 203,
+          "w": 1168,
+          "h": 40
+        },
+        "docScrollWidth": 1454,
+        "clientWidth": 1280,
+        "h1": "4月7日 周二 今天",
+        "url": "/"
+      }
+    },
+    {
+      "step": "AC1 打开 / （1440x900）",
+      "info": {
+        "containerHTMLLength": 1010,
+        "hasTitleText": true,
+        "head": "我今天的预订\n4月7日 周二 · 2 条还没结束",
+        "items": [
+          {
+            "visible": true,
+            "text": "13:00–14:00vtA甲360898 | 项目周会 | 在表中查看 ›",
+            "aria": "vtA甲360898 13:00–14:00 项目周会，在日程表中查看",
+            "title": "项目周会",
+            "rect": {
+              "x": 154,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          },
+          {
+            "visible": true,
+            "text": "15:30–16:30vtB乙360898 | 客户电话会 | 在表中查看 ›",
+            "aria": "vtB乙360898 15:30–16:30 客户电话会，在日程表中查看",
+            "title": "客户电话会",
+            "rect": {
+              "x": 535,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          }
+        ],
+        "more": null,
+        "sectionRect": {
+          "x": 136,
+          "y": 71,
+          "w": 1168,
+          "h": 118
+        },
+        "datebarRect": {
+          "x": 136,
+          "y": 203,
+          "w": 1168,
+          "h": 40
+        },
+        "docScrollWidth": 1534,
+        "clientWidth": 1440,
+        "h1": "4月7日 周二 今天",
+        "url": "/"
+      }
+    },
+    {
+      "step": "AC1 打开 / （390x844）",
+      "info": {
+        "containerHTMLLength": 1010,
+        "hasTitleText": true,
+        "head": "我今天的预订\n4月7日 周二 · 2 条还没结束",
+        "items": [
+          {
+            "visible": true,
+            "text": "13:00–14:00vtA甲360898 | 项目周会 | ›",
+            "aria": "vtA甲360898 13:00–14:00 项目周会，在日程表中查看",
+            "title": "项目周会",
+            "rect": {
+              "x": 28,
+              "y": 112,
+              "w": 337,
+              "h": 60
+            },
+            "live": false
+          },
+          {
+            "visible": true,
+            "text": "15:30–16:30vtB乙360898 | 客户电话会 | ›",
+            "aria": "vtB乙360898 15:30–16:30 客户电话会，在日程表中查看",
+            "title": "客户电话会",
+            "rect": {
+              "x": 28,
+              "y": 180,
+              "w": 337,
+              "h": 60
+            },
+            "live": false
+          }
+        ],
+        "more": null,
+        "sectionRect": {
+          "x": 12,
+          "y": 69,
+          "w": 366,
+          "h": 182
+        },
+        "datebarRect": {
+          "x": 12,
+          "y": 265,
+          "w": 366,
+          "h": 123
+        },
+        "docScrollWidth": 390,
+        "clientWidth": 390,
+        "h1": "4月7日 周二 今天",
+        "url": "/"
+      }
+    },
+    {
+      "step": "AC2 设备me 09:30 打开 /（1440x900）",
+      "info": {
+        "containerHTMLLength": 2060,
+        "hasTitleText": true,
+        "head": "我今天的预订\n4月7日 周二 · 4 条还没结束",
+        "items": [
+          {
+            "visible": true,
+            "text": "09:00–11:00vtB乙360898进行中 | 进行中长会 | 在表中查看 ›",
+            "aria": "vtB乙360898 09:00–11:00 进行中长会 进行中，在日程表中查看",
+            "title": "进行中长会",
+            "rect": {
+              "x": 154,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": true
+          },
+          {
+            "visible": true,
+            "text": "09:30–10:00vtA改名360898进行中 | 开始等于现在 | 在表中查看 ›",
+            "aria": "vtA改名360898 09:30–10:00 开始等于现在 进行中，在日程表中查看",
+            "title": "开始等于现在",
+            "rect": {
+              "x": 535,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": true
+          },
+          {
+            "visible": true,
+            "text": "11:00–11:30vtA改名360898 | 同时开始A | 在表中查看 ›",
+            "aria": "vtA改名360898 11:00–11:30 同时开始A，在日程表中查看",
+            "title": "同时开始A",
+            "rect": {
+              "x": 916,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          },
+          {
+            "visible": true,
+            "text": "11:00–12:00vtB乙360898 | <img src=x onerror=alert(1)> & \"引号\" | 在表中查看 ›",
+            "aria": "vtB乙360898 11:00–12:00 <img src=x onerror=alert(1)> & \"引号\"，在日程表中查看",
+            "title": "<img src=x onerror=alert(1)> & \"引号\"",
+            "rect": {
+              "x": 154,
+              "y": 184,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          }
+        ],
+        "more": null,
+        "sectionRect": {
+          "x": 136,
+          "y": 71,
+          "w": 1168,
+          "h": 186
+        },
+        "datebarRect": {
+          "x": 136,
+          "y": 271,
+          "w": 1168,
+          "h": 40
+        },
+        "docScrollWidth": 1526,
+        "clientWidth": 1440,
+        "h1": "4月7日 周二 今天",
+        "url": "/",
+        "liveTagStyle": {
+          "bg": "rgb(220, 38, 38)",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "12px"
+        },
+        "imgX": 0
+      }
+    },
+    {
+      "step": "AC2 设备me 09:30 打开 /（1280x800）",
+      "info": {
+        "containerHTMLLength": 2060,
+        "hasTitleText": true,
+        "head": "我今天的预订\n4月7日 周二 · 4 条还没结束",
+        "items": [
+          {
+            "visible": true,
+            "text": "09:00–11:00vtB乙360898进行中 | 进行中长会 | 在表中查看 ›",
+            "aria": "vtB乙360898 09:00–11:00 进行中长会 进行中，在日程表中查看",
+            "title": "进行中长会",
+            "rect": {
+              "x": 74,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": true
+          },
+          {
+            "visible": true,
+            "text": "09:30–10:00vtA改名360898进行中 | 开始等于现在 | 在表中查看 ›",
+            "aria": "vtA改名360898 09:30–10:00 开始等于现在 进行中，在日程表中查看",
+            "title": "开始等于现在",
+            "rect": {
+              "x": 455,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": true
+          },
+          {
+            "visible": true,
+            "text": "11:00–11:30vtA改名360898 | 同时开始A | 在表中查看 ›",
+            "aria": "vtA改名360898 11:00–11:30 同时开始A，在日程表中查看",
+            "title": "同时开始A",
+            "rect": {
+              "x": 836,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          },
+          {
+            "visible": true,
+            "text": "11:00–12:00vtB乙360898 | <img src=x onerror=alert(1)> & \"引号\" | 在表中查看 ›",
+            "aria": "vtB乙360898 11:00–12:00 <img src=x onerror=alert(1)> & \"引号\"，在日程表中查看",
+            "title": "<img src=x onerror=alert(1)> & \"引号\"",
+            "rect": {
+              "x": 74,
+              "y": 184,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          }
+        ],
+        "more": null,
+        "sectionRect": {
+          "x": 56,
+          "y": 71,
+          "w": 1168,
+          "h": 186
+        },
+        "datebarRect": {
+          "x": 56,
+          "y": 271,
+          "w": 1168,
+          "h": 40
+        },
+        "docScrollWidth": 1446,
+        "clientWidth": 1280,
+        "h1": "4月7日 周二 今天",
+        "url": "/",
+        "liveTagStyle": {
+          "bg": "rgb(220, 38, 38)",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "12px"
+        },
+        "imgX": 0
+      }
+    },
+    {
+      "step": "AC2 设备me 09:30 打开 /（390x844）",
+      "info": {
+        "containerHTMLLength": 2060,
+        "hasTitleText": true,
+        "head": "我今天的预订\n4月7日 周二 · 4 条还没结束",
+        "items": [
+          {
+            "visible": true,
+            "text": "09:00–11:00vtB乙360898进行中 | 进行中长会 | ›",
+            "aria": "vtB乙360898 09:00–11:00 进行中长会 进行中，在日程表中查看",
+            "title": "进行中长会",
+            "rect": {
+              "x": 28,
+              "y": 112,
+              "w": 337,
+              "h": 60
+            },
+            "live": true
+          },
+          {
+            "visible": true,
+            "text": "09:30–10:00vtA改名360898进行中 | 开始等于现在 | ›",
+            "aria": "vtA改名360898 09:30–10:00 开始等于现在 进行中，在日程表中查看",
+            "title": "开始等于现在",
+            "rect": {
+              "x": 28,
+              "y": 180,
+              "w": 337,
+              "h": 60
+            },
+            "live": true
+          },
+          {
+            "visible": true,
+            "text": "11:00–11:30vtA改名360898 | 同时开始A | ›",
+            "aria": "vtA改名360898 11:00–11:30 同时开始A，在日程表中查看",
+            "title": "同时开始A",
+            "rect": {
+              "x": 28,
+              "y": 248,
+              "w": 337,
+              "h": 60
+            },
+            "live": false
+          },
+          {
+            "visible": true,
+            "text": "11:00–12:00vtB乙360898 | <img src=x onerror=alert(1)> & \"引号\" | ›",
+            "aria": "vtB乙360898 11:00–12:00 <img src=x onerror=alert(1)> & \"引号\"，在日程表中查看",
+            "title": "<img src=x onerror=alert(1)> & \"引号\"",
+            "rect": {
+              "x": 28,
+              "y": 316,
+              "w": 337,
+              "h": 60
+            },
+            "live": false
+          }
+        ],
+        "more": null,
+        "sectionRect": {
+          "x": 12,
+          "y": 69,
+          "w": 366,
+          "h": 318
+        },
+        "datebarRect": {
+          "x": 12,
+          "y": 401,
+          "w": 366,
+          "h": 123
+        },
+        "docScrollWidth": 390,
+        "clientWidth": 390,
+        "h1": "4月7日 周二 今天",
+        "url": "/",
+        "liveTagStyle": {
+          "bg": "rgb(220, 38, 38)",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "12px"
+        },
+        "imgX": 0
+      }
+    }
+  ],
+  "rooms": {
+    "rA": {
+      "id": 99,
+      "name": "vtA甲360898",
+      "capacity": 6
+    },
+    "rB": {
+      "id": 100,
+      "name": "vtB乙360898",
+      "capacity": 8
+    },
+    "rC": {
+      "id": 101,
+      "name": "vtC丙360898",
+      "capacity": 4
+    }
+  },
+  "apiOne": {
+    "date": "2111-04-07",
+    "today": "2111-04-07",
+    "isPast": false,
+    "now": {
+      "date": "2111-04-07",
+      "time": "10:00",
+      "minute": 600
+    },
+    "rooms": [
+      {
+        "id": 26,
+        "name": "vt大会议室",
+        "capacity": 20
+      },
+      {
+        "id": 27,
+        "name": "vt小会议室A",
+        "capacity": 6
+      },
+      {
+        "id": 28,
+        "name": "vt洽谈室改",
+        "capacity": 8
+      },
+      {
+        "id": 31,
+        "name": "vt二二二二二二二二二二二二二二二二二二",
+        "capacity": 1
+      },
+      {
+        "id": 34,
+        "name": "vt九九九",
+        "capacity": 3
+      },
+      {
+        "id": 93,
+        "name": "vtA甲c8ecac",
+        "capacity": 6
+      },
+      {
+        "id": 94,
+        "name": "vtB乙c8ecac",
+        "capacity": 8
+      },
+      {
+        "id": 95,
+        "name": "vtC丙c8ecac",
+        "capacity": 4
+      },
+      {
+        "id": 96,
+        "name": "vtA甲6e4a2f",
+        "capacity": 6
+      },
+      {
+        "id": 97,
+        "name": "vtB乙6e4a2f",
+        "capacity": 8
+      },
+      {
+        "id": 98,
+        "name": "vtC丙6e4a2f",
+        "capacity": 4
+      },
+      {
+        "id": 99,
+        "name": "vtA甲360898",
+        "capacity": 6
+      },
+      {
+        "id": 100,
+        "name": "vtB乙360898",
+        "capacity": 8
+      },
+      {
+        "id": 101,
+        "name": "vtC丙360898",
+        "capacity": 4
+      }
+    ],
+    "bookings": [
+      {
+        "id": 129,
+        "roomId": 93,
+        "roomName": "vtA甲c8ecac",
+        "date": "2111-04-07",
+        "start": "13:00",
+        "end": "14:00",
+        "topic": "项目周会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:06:36.379Z"
+      },
+      {
+        "id": 128,
+        "roomId": 94,
+        "roomName": "vtB乙c8ecac",
+        "date": "2111-04-07",
+        "start": "15:30",
+        "end": "16:30",
+        "topic": "客户电话会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:06:36.370Z"
+      },
+      {
+        "id": 133,
+        "roomId": 96,
+        "roomName": "vtA甲6e4a2f",
+        "date": "2111-04-07",
+        "start": "09:00",
+        "end": "09:30",
+        "topic": "结束等于现在",
+        "booker": "同名人",
+        "status": "active",
+        "mine": false,
+        "started": true,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:14.329Z"
+      },
+      {
+        "id": 134,
+        "roomId": 96,
+        "roomName": "vtA甲6e4a2f",
+        "date": "2111-04-07",
+        "start": "09:30",
+        "end": "10:00",
+        "topic": "开始等于现在",
+        "booker": "同名人",
+        "status": "active",
+        "mine": false,
+        "started": true,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:14.336Z"
+      },
+      {
+        "id": 136,
+        "roomId": 96,
+        "roomName": "vtA甲6e4a2f",
+        "date": "2111-04-07",
+        "start": "11:00",
+        "end": "11:30",
+        "topic": "同时开始A",
+        "booker": "同名人",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:14.351Z"
+      },
+      {
+        "id": 131,
+        "roomId": 96,
+        "roomName": "vtA甲6e4a2f",
+        "date": "2111-04-07",
+        "start": "13:00",
+        "end": "14:00",
+        "topic": "项目周会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:12.654Z"
+      },
+      {
+        "id": 135,
+        "roomId": 97,
+        "roomName": "vtB乙6e4a2f",
+        "date": "2111-04-07",
+        "start": "09:00",
+        "end": "11:00",
+        "topic": "进行中长会",
+        "booker": "同名人",
+        "status": "active",
+        "mine": false,
+        "started": true,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:14.344Z"
+      },
+      {
+        "id": 137,
+        "roomId": 97,
+        "roomName": "vtB乙6e4a2f",
+        "date": "2111-04-07",
+        "start": "11:00",
+        "end": "12:00",
+        "topic": "<img src=x onerror=alert(1)> & \"引号\"",
+        "booker": "同名人",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:14.360Z"
+      },
+      {
+        "id": 130,
+        "roomId": 97,
+        "roomName": "vtB乙6e4a2f",
+        "date": "2111-04-07",
+        "start": "15:30",
+        "end": "16:30",
+        "topic": "客户电话会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:12.645Z"
+      },
+      {
+        "id": 139,
+        "roomId": 99,
+        "roomName": "vtA甲360898",
+        "date": "2111-04-07",
+        "start": "13:00",
+        "end": "14:00",
+        "topic": "项目周会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": true,
+        "started": false,
+        "cancellable": true,
+        "createdAt": "2026-12-10T05:07:18.315Z"
+      },
+      {
+        "id": 138,
+        "roomId": 100,
+        "roomName": "vtB乙360898",
+        "date": "2111-04-07",
+        "start": "15:30",
+        "end": "16:30",
+        "topic": "客户电话会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": true,
+        "started": false,
+        "cancellable": true,
+        "createdAt": "2026-12-10T05:07:18.306Z"
+      }
+    ],
+    "myToday": [
+      {
+        "id": 139,
+        "roomId": 99,
+        "roomName": "vtA甲360898",
+        "date": "2111-04-07",
+        "start": "13:00",
+        "end": "14:00",
+        "topic": "项目周会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": true,
+        "started": false,
+        "cancellable": true,
+        "createdAt": "2026-12-10T05:07:18.315Z"
+      },
+      {
+        "id": 138,
+        "roomId": 100,
+        "roomName": "vtB乙360898",
+        "date": "2111-04-07",
+        "start": "15:30",
+        "end": "16:30",
+        "topic": "客户电话会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": true,
+        "started": false,
+        "cancellable": true,
+        "createdAt": "2026-12-10T05:07:18.306Z"
+      }
+    ]
+  },
+  "cancel": [
+    200,
+    {
+      "booking": {
+        "id": 146,
+        "roomId": 99,
+        "roomName": "vtA甲360898",
+        "date": "2111-04-07",
+        "start": "15:00",
+        "end": "16:00",
+        "topic": "已取消的会",
+        "booker": "同名人",
+        "status": "cancelled",
+        "mine": true,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:19.984Z"
+      }
+    }
+  ],
+  "delRoomC": 204,
+  "renameA": 200,
+  "bookings": {
+    "ended": [
+      141,
+      "vtA甲360898",
+      "2111-04-07",
+      "09:00",
+      "09:30",
+      "结束等于现在"
+    ],
+    "startNow": [
+      142,
+      "vtA甲360898",
+      "2111-04-07",
+      "09:30",
+      "10:00",
+      "开始等于现在"
+    ],
+    "running": [
+      143,
+      "vtB乙360898",
+      "2111-04-07",
+      "09:00",
+      "11:00",
+      "进行中长会"
+    ],
+    "sameA": [
+      144,
+      "vtA甲360898",
+      "2111-04-07",
+      "11:00",
+      "11:30",
+      "同时开始A"
+    ],
+    "sameB": [
+      145,
+      "vtB乙360898",
+      "2111-04-07",
+      "11:00",
+      "12:00",
+      "<img src=x onerror=alert(1)> & \"引号\""
+    ],
+    "cancelled": [
+      146,
+      "vtA甲360898",
+      "2111-04-07",
+      "15:00",
+      "16:00",
+      "已取消的会"
+    ],
+    "tomorrow": [
+      147,
+      "vtA甲360898",
+      "2111-04-08",
+      "10:00",
+      "11:00",
+      "明天的会"
+    ],
+    "delRoom": [
+      148,
+      "vtC丙360898",
+      "2111-04-07",
+      "09:00",
+      "10:30",
+      "删掉会议室上的会"
+    ]
+  },
+  "yesterday": [
+    140,
+    "2111-04-06",
+    "15:00"
+  ],
+  "otherDevice": [
+    149,
+    "17:00",
+    "别的设备同名",
+    "同名人"
+  ],
+  "dialogs": 0,
+  "apiMe": {
+    "date": "2111-04-07",
+    "today": "2111-04-07",
+    "isPast": false,
+    "now": {
+      "date": "2111-04-07",
+      "time": "09:30",
+      "minute": 570
+    },
+    "rooms": [
+      {
+        "id": 26,
+        "name": "vt大会议室",
+        "capacity": 20
+      },
+      {
+        "id": 27,
+        "name": "vt小会议室A",
+        "capacity": 6
+      },
+      {
+        "id": 28,
+        "name": "vt洽谈室改",
+        "capacity": 8
+      },
+      {
+        "id": 31,
+        "name": "vt二二二二二二二二二二二二二二二二二二",
+        "capacity": 1
+      },
+      {
+        "id": 34,
+        "name": "vt九九九",
+        "capacity": 3
+      },
+      {
+        "id": 93,
+        "name": "vtA甲c8ecac",
+        "capacity": 6
+      },
+      {
+        "id": 94,
+        "name": "vtB乙c8ecac",
+        "capacity": 8
+      },
+      {
+        "id": 95,
+        "name": "vtC丙c8ecac",
+        "capacity": 4
+      },
+      {
+        "id": 96,
+        "name": "vtA甲6e4a2f",
+        "capacity": 6
+      },
+      {
+        "id": 97,
+        "name": "vtB乙6e4a2f",
+        "capacity": 8
+      },
+      {
+        "id": 98,
+        "name": "vtC丙6e4a2f",
+        "capacity": 4
+      },
+      {
+        "id": 99,
+        "name": "vtA改名360898",
+        "capacity": 6
+      },
+      {
+        "id": 100,
+        "name": "vtB乙360898",
+        "capacity": 8
+      }
+    ],
+    "bookings": [
+      {
+        "id": 129,
+        "roomId": 93,
+        "roomName": "vtA甲c8ecac",
+        "date": "2111-04-07",
+        "start": "13:00",
+        "end": "14:00",
+        "topic": "项目周会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:06:36.379Z"
+      },
+      {
+        "id": 128,
+        "roomId": 94,
+        "roomName": "vtB乙c8ecac",
+        "date": "2111-04-07",
+        "start": "15:30",
+        "end": "16:30",
+        "topic": "客户电话会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:06:36.370Z"
+      },
+      {
+        "id": 133,
+        "roomId": 96,
+        "roomName": "vtA甲6e4a2f",
+        "date": "2111-04-07",
+        "start": "09:00",
+        "end": "09:30",
+        "topic": "结束等于现在",
+        "booker": "同名人",
+        "status": "active",
+        "mine": false,
+        "started": true,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:14.329Z"
+      },
+      {
+        "id": 134,
+        "roomId": 96,
+        "roomName": "vtA甲6e4a2f",
+        "date": "2111-04-07",
+        "start": "09:30",
+        "end": "10:00",
+        "topic": "开始等于现在",
+        "booker": "同名人",
+        "status": "active",
+        "mine": false,
+        "started": true,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:14.336Z"
+      },
+      {
+        "id": 136,
+        "roomId": 96,
+        "roomName": "vtA甲6e4a2f",
+        "date": "2111-04-07",
+        "start": "11:00",
+        "end": "11:30",
+        "topic": "同时开始A",
+        "booker": "同名人",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:14.351Z"
+      },
+      {
+        "id": 131,
+        "roomId": 96,
+        "roomName": "vtA甲6e4a2f",
+        "date": "2111-04-07",
+        "start": "13:00",
+        "end": "14:00",
+        "topic": "项目周会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:12.654Z"
+      },
+      {
+        "id": 135,
+        "roomId": 97,
+        "roomName": "vtB乙6e4a2f",
+        "date": "2111-04-07",
+        "start": "09:00",
+        "end": "11:00",
+        "topic": "进行中长会",
+        "booker": "同名人",
+        "status": "active",
+        "mine": false,
+        "started": true,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:14.344Z"
+      },
+      {
+        "id": 137,
+        "roomId": 97,
+        "roomName": "vtB乙6e4a2f",
+        "date": "2111-04-07",
+        "start": "11:00",
+        "end": "12:00",
+        "topic": "<img src=x onerror=alert(1)> & \"引号\"",
+        "booker": "同名人",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:14.360Z"
+      },
+      {
+        "id": 130,
+        "roomId": 97,
+        "roomName": "vtB乙6e4a2f",
+        "date": "2111-04-07",
+        "start": "15:30",
+        "end": "16:30",
+        "topic": "客户电话会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:12.645Z"
+      },
+      {
+        "id": 141,
+        "roomId": 99,
+        "roomName": "vtA改名360898",
+        "date": "2111-04-07",
+        "start": "09:00",
+        "end": "09:30",
+        "topic": "结束等于现在",
+        "booker": "同名人",
+        "status": "active",
+        "mine": true,
+        "started": true,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:19.940Z"
+      },
+      {
+        "id": 142,
+        "roomId": 99,
+        "roomName": "vtA改名360898",
+        "date": "2111-04-07",
+        "start": "09:30",
+        "end": "10:00",
+        "topic": "开始等于现在",
+        "booker": "同名人",
+        "status": "active",
+        "mine": true,
+        "started": true,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:19.948Z"
+      },
+      {
+        "id": 144,
+        "roomId": 99,
+        "roomName": "vtA改名360898",
+        "date": "2111-04-07",
+        "start": "11:00",
+        "end": "11:30",
+        "topic": "同时开始A",
+        "booker": "同名人",
+        "status": "active",
+        "mine": true,
+        "started": false,
+        "cancellable": true,
+        "createdAt": "2026-12-10T05:07:19.964Z"
+      },
+      {
+        "id": 139,
+        "roomId": 99,
+        "roomName": "vtA改名360898",
+        "date": "2111-04-07",
+        "start": "13:00",
+        "end": "14:00",
+        "topic": "项目周会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:18.315Z"
+      },
+      {
+        "id": 143,
+        "roomId": 100,
+        "roomName": "vtB乙360898",
+        "date": "2111-04-07",
+        "start": "09:00",
+        "end": "11:00",
+        "topic": "进行中长会",
+        "booker": "同名人",
+        "status": "active",
+        "mine": true,
+        "started": true,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:19.956Z"
+      },
+      {
+        "id": 145,
+        "roomId": 100,
+        "roomName": "vtB乙360898",
+        "date": "2111-04-07",
+        "start": "11:00",
+        "end": "12:00",
+        "topic": "<img src=x onerror=alert(1)> & \"引号\"",
+        "booker": "同名人",
+        "status": "active",
+        "mine": true,
+        "started": false,
+        "cancellable": true,
+        "createdAt": "2026-12-10T05:07:19.973Z"
+      },
+      {
+        "id": 138,
+        "roomId": 100,
+        "roomName": "vtB乙360898",
+        "date": "2111-04-07",
+        "start": "15:30",
+        "end": "16:30",
+        "topic": "客户电话会",
+        "booker": "测试员一",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:18.306Z"
+      },
+      {
+        "id": 149,
+        "roomId": 100,
+        "roomName": "vtB乙360898",
+        "date": "2111-04-07",
+        "start": "17:00",
+        "end": "18:00",
+        "topic": "别的设备同名",
+        "booker": "同名人",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:20.037Z"
+      }
+    ],
+    "myToday": [
+      {
+        "id": 143,
+        "roomId": 100,
+        "roomName": "vtB乙360898",
+        "date": "2111-04-07",
+        "start": "09:00",
+        "end": "11:00",
+        "topic": "进行中长会",
+        "booker": "同名人",
+        "status": "active",
+        "mine": true,
+        "started": true,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:19.956Z"
+      },
+      {
+        "id": 142,
+        "roomId": 99,
+        "roomName": "vtA改名360898",
+        "date": "2111-04-07",
+        "start": "09:30",
+        "end": "10:00",
+        "topic": "开始等于现在",
+        "booker": "同名人",
+        "status": "active",
+        "mine": true,
+        "started": true,
+        "cancellable": false,
+        "createdAt": "2026-12-10T05:07:19.948Z"
+      },
+      {
+        "id": 144,
+        "roomId": 99,
+        "roomName": "vtA改名360898",
+        "date": "2111-04-07",
+        "start": "11:00",
+        "end": "11:30",
+        "topic": "同时开始A",
+        "booker": "同名人",
+        "status": "active",
+        "mine": true,
+        "started": false,
+        "cancellable": true,
+        "createdAt": "2026-12-10T05:07:19.964Z"
+      },
+      {
+        "id": 145,
+        "roomId": 100,
+        "roomName": "vtB乙360898",
+        "date": "2111-04-07",
+        "start": "11:00",
+        "end": "12:00",
+        "topic": "<img src=x onerror=alert(1)> & \"引号\"",
+        "booker": "同名人",
+        "status": "active",
+        "mine": true,
+        "started": false,
+        "cancellable": true,
+        "createdAt": "2026-12-10T05:07:19.973Z"
+      }
+    ]
+  },
+  "apiMeTomorrowParam": [
+    143,
+    142,
+    144,
+    145
+  ],
+  "apiOther": [
+    {
+      "id": 149,
+      "roomId": 100,
+      "roomName": "vtB乙360898",
+      "date": "2111-04-07",
+      "start": "17:00",
+      "end": "18:00",
+      "topic": "别的设备同名",
+      "booker": "同名人",
+      "status": "active",
+      "mine": true,
+      "started": false,
+      "cancellable": true,
+      "createdAt": "2026-12-10T05:07:20.037Z"
+    }
+  ],
+  "otherInfo": {
+    "containerHTMLLength": 603,
+    "hasTitleText": true,
+    "head": "我今天的预订\n4月7日 周二 · 1 条还没结束",
+    "items": [
+      {
+        "visible": true,
+        "text": "17:00–18:00vtB乙360898 | 别的设备同名 | 在表中查看 ›",
+        "aria": "vtB乙360898 17:00–18:00 别的设备同名，在日程表中查看",
+        "title": "别的设备同名",
+        "rect": {
+          "x": 154,
+          "y": 116,
+          "w": 373,
+          "h": 60
+        },
+        "live": false
+      }
+    ],
+    "more": null,
+    "sectionRect": {
+      "x": 136,
+      "y": 71,
+      "w": 1168,
+      "h": 118
+    },
+    "datebarRect": {
+      "x": 136,
+      "y": 203,
+      "w": 1168,
+      "h": 40
+    },
+    "docScrollWidth": 1526,
+    "clientWidth": 1440,
+    "h1": "4月7日 周二 今天",
+    "url": "/"
+  }
+}

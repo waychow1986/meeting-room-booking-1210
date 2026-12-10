@@ -1,0 +1,379 @@
+{
+  "steps": [
+    {
+      "step": "打开 / 1280x800，点击前",
+      "info": {
+        "containerHTMLLength": 1010,
+        "hasTitleText": true,
+        "head": "我今天的预订\n6月9日 周二 · 2 条还没结束",
+        "items": [
+          {
+            "visible": true,
+            "text": "08:30–09:30vtJ0579531 | 早上会 | 在表中查看 ›",
+            "aria": "vtJ0579531 08:30–09:30 早上会，在日程表中查看",
+            "title": "早上会",
+            "rect": {
+              "x": 74,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          },
+          {
+            "visible": true,
+            "text": "19:00–20:00vtJ2579531 | 最右列晚上会 | 在表中查看 ›",
+            "aria": "vtJ2579531 19:00–20:00 最右列晚上会，在日程表中查看",
+            "title": "最右列晚上会",
+            "rect": {
+              "x": 455,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          }
+        ],
+        "more": null,
+        "sectionRect": {
+          "x": 56,
+          "y": 71,
+          "w": 1168,
+          "h": 118
+        },
+        "datebarRect": {
+          "x": 56,
+          "y": 203,
+          "w": 1168,
+          "h": 40
+        },
+        "docScrollWidth": 1280,
+        "clientWidth": 1280,
+        "h1": "6月9日 周二 今天",
+        "url": "/"
+      },
+      "target": {
+        "found": true,
+        "aria": "最右列晚上会，跳转者，19:00–20:00，我订的",
+        "text": "最右列晚上会 | 跳转者我订的 · 19:00–20:00",
+        "rect": [
+          1473,
+          1293,
+          1556,
+          1370
+        ],
+        "inViewport": false,
+        "inWin": false,
+        "inGrid": false,
+        "gridScrollLeft": 0,
+        "winScrollY": 0,
+        "cls": "bk-card mine",
+        "outline": "rgb(17, 24, 39) none 3px",
+        "boxShadow": "none",
+        "dialogOpen": false,
+        "h1": "6月9日 周二 今天",
+        "url": "/",
+        "activeIsTarget": false
+      },
+      "gridScroll": {
+        "sw": 1502,
+        "cw": 1166
+      }
+    },
+    {
+      "step": "点“最右列晚上会”后 250ms",
+      "target": {
+        "found": true,
+        "aria": "最右列晚上会，跳转者，19:00–20:00，我订的",
+        "text": "最右列晚上会 | 跳转者我订的 · 19:00–20:00",
+        "rect": [
+          1145,
+          677,
+          1228,
+          754
+        ],
+        "inViewport": false,
+        "inWin": true,
+        "inGrid": false,
+        "gridScrollLeft": 328,
+        "winScrollY": 616,
+        "cls": "bk-card mine jump-hl",
+        "outline": "rgb(17, 24, 39) none 3px",
+        "boxShadow": "rgb(22, 163, 74) 0px 0px 0px 3px, rgba(22, 163, 74, 0.25) 0px 0px 0px 7px",
+        "dialogOpen": false,
+        "h1": "6月9日 周二 今天",
+        "url": "/",
+        "activeIsTarget": true
+      }
+    },
+    {
+      "step": "点后 800ms",
+      "target": {
+        "found": true,
+        "aria": "最右列晚上会，跳转者，19:00–20:00，我订的",
+        "text": "最右列晚上会 | 跳转者我订的 · 19:00–20:00",
+        "rect": [
+          1137,
+          596,
+          1220,
+          673
+        ],
+        "inViewport": true,
+        "inWin": true,
+        "inGrid": true,
+        "gridScrollLeft": 336,
+        "winScrollY": 697,
+        "cls": "bk-card mine jump-hl",
+        "outline": "rgb(17, 24, 39) none 3px",
+        "boxShadow": "rgb(22, 163, 74) 0px 0px 0px 3px, rgba(22, 163, 74, 0.25) 0px 0px 0px 7px",
+        "dialogOpen": false,
+        "h1": "6月9日 周二 今天",
+        "url": "/",
+        "activeIsTarget": true
+      }
+    },
+    {
+      "step": "点后 2.5s",
+      "target": {
+        "found": true,
+        "aria": "最右列晚上会，跳转者，19:00–20:00，我订的",
+        "text": "最右列晚上会 | 跳转者我订的 · 19:00–20:00",
+        "rect": [
+          1137,
+          596,
+          1220,
+          673
+        ],
+        "inViewport": true,
+        "inWin": true,
+        "inGrid": true,
+        "gridScrollLeft": 336,
+        "winScrollY": 697,
+        "cls": "bk-card mine",
+        "outline": "rgb(17, 24, 39) none 3px",
+        "boxShadow": "none",
+        "dialogOpen": false,
+        "h1": "6月9日 周二 今天",
+        "url": "/",
+        "activeIsTarget": true
+      }
+    },
+    {
+      "step": "再点“早上会”后 800ms",
+      "target": {
+        "found": true,
+        "aria": "早上会，跳转者，08:30–09:30，我订的",
+        "text": "早上会 | 跳转者我订的 · 08:30–09:30",
+        "rect": [
+          968,
+          361,
+          1051,
+          438
+        ],
+        "inViewport": true,
+        "inWin": true,
+        "inGrid": true,
+        "gridScrollLeft": 336,
+        "winScrollY": 113,
+        "cls": "bk-card mine jump-hl",
+        "outline": "rgb(17, 24, 39) none 3px",
+        "boxShadow": "rgb(22, 163, 74) 0px 0px 0px 3px, rgba(22, 163, 74, 0.25) 0px 0px 0px 7px",
+        "dialogOpen": false,
+        "h1": "6月9日 周二 今天",
+        "url": "/",
+        "activeIsTarget": true
+      }
+    },
+    {
+      "step": "点表中目标格（现有行为：打开详情）",
+      "dialogText": null
+    },
+    {
+      "step": "AC12 打开 /?date=2111-06-10，点“最右列晚上会”，再后退",
+      "info": {
+        "containerHTMLLength": 1037,
+        "hasTitleText": true,
+        "head": "我今天的预订\n6月9日 周二 · 2 条还没结束 · 你正在看 6月10日 周三，点一条回到今天的日程",
+        "items": [
+          {
+            "visible": true,
+            "text": "08:30–09:30vtJ0579531 | 早上会 | 在表中查看 ›",
+            "aria": "vtJ0579531 08:30–09:30 早上会，在日程表中查看",
+            "title": "早上会",
+            "rect": {
+              "x": 74,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          },
+          {
+            "visible": true,
+            "text": "19:00–20:00vtJ2579531 | 最右列晚上会 | 在表中查看 ›",
+            "aria": "vtJ2579531 19:00–20:00 最右列晚上会，在日程表中查看",
+            "title": "最右列晚上会",
+            "rect": {
+              "x": 455,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          }
+        ],
+        "more": null,
+        "sectionRect": {
+          "x": 56,
+          "y": 71,
+          "w": 1168,
+          "h": 118
+        },
+        "datebarRect": {
+          "x": 56,
+          "y": 203,
+          "w": 1168,
+          "h": 40
+        },
+        "docScrollWidth": 1280,
+        "clientWidth": 1280,
+        "h1": "6月10日 周三",
+        "url": "/?date=2111-06-10"
+      },
+      "after": {
+        "found": true,
+        "aria": "最右列晚上会，跳转者，19:00–20:00，我订的",
+        "text": "最右列晚上会 | 跳转者我订的 · 19:00–20:00",
+        "rect": [
+          1137,
+          596,
+          1220,
+          673
+        ],
+        "inViewport": true,
+        "inWin": true,
+        "inGrid": true,
+        "gridScrollLeft": 336,
+        "winScrollY": 697,
+        "cls": "bk-card mine jump-hl",
+        "outline": "rgb(17, 24, 39) none 3px",
+        "boxShadow": "rgb(22, 163, 74) 0px 0px 0px 3px, rgba(22, 163, 74, 0.25) 0px 0px 0px 7px",
+        "dialogOpen": false,
+        "h1": "6月9日 周二 今天",
+        "url": "/?date=2111-06-09",
+        "activeIsTarget": true
+      },
+      "infoAfter": {
+        "head": "我今天的预订\n6月9日 周二 · 2 条还没结束",
+        "h1": "6月9日 周二 今天",
+        "url": "/?date=2111-06-09"
+      },
+      "back": {
+        "url": "/?date=2111-06-10",
+        "h1": "6月10日 周三"
+      }
+    },
+    {
+      "step": "AC12 打开 /?date=2111-06-01，点“最右列晚上会”，再后退",
+      "info": {
+        "containerHTMLLength": 1036,
+        "hasTitleText": true,
+        "head": "我今天的预订\n6月9日 周二 · 2 条还没结束 · 你正在看 6月1日 周一，点一条回到今天的日程",
+        "items": [
+          {
+            "visible": true,
+            "text": "08:30–09:30vtJ0579531 | 早上会 | 在表中查看 ›",
+            "aria": "vtJ0579531 08:30–09:30 早上会，在日程表中查看",
+            "title": "早上会",
+            "rect": {
+              "x": 74,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          },
+          {
+            "visible": true,
+            "text": "19:00–20:00vtJ2579531 | 最右列晚上会 | 在表中查看 ›",
+            "aria": "vtJ2579531 19:00–20:00 最右列晚上会，在日程表中查看",
+            "title": "最右列晚上会",
+            "rect": {
+              "x": 455,
+              "y": 116,
+              "w": 373,
+              "h": 60
+            },
+            "live": false
+          }
+        ],
+        "more": null,
+        "sectionRect": {
+          "x": 56,
+          "y": 71,
+          "w": 1168,
+          "h": 118
+        },
+        "datebarRect": {
+          "x": 56,
+          "y": 203,
+          "w": 1168,
+          "h": 40
+        },
+        "docScrollWidth": 1473,
+        "clientWidth": 1280,
+        "h1": "6月1日 周一",
+        "url": "/?date=2111-06-01"
+      },
+      "after": {
+        "found": true,
+        "aria": "最右列晚上会，跳转者，19:00–20:00，我订的",
+        "text": "最右列晚上会 | 跳转者我订的 · 19:00–20:00",
+        "rect": [
+          1137,
+          596,
+          1220,
+          673
+        ],
+        "inViewport": true,
+        "inWin": true,
+        "inGrid": true,
+        "gridScrollLeft": 336,
+        "winScrollY": 697,
+        "cls": "bk-card mine jump-hl",
+        "outline": "rgb(17, 24, 39) none 3px",
+        "boxShadow": "rgb(22, 163, 74) 0px 0px 0px 3px, rgba(22, 163, 74, 0.25) 0px 0px 0px 7px",
+        "dialogOpen": false,
+        "h1": "6月9日 周二 今天",
+        "url": "/?date=2111-06-09",
+        "activeIsTarget": true
+      },
+      "infoAfter": {
+        "head": "我今天的预订\n6月9日 周二 · 2 条还没结束",
+        "h1": "6月9日 周二 今天",
+        "url": "/?date=2111-06-09"
+      },
+      "back": {
+        "url": "/?date=2111-06-01",
+        "h1": "6月1日 周一"
+      }
+    }
+  ],
+  "bookings": [
+    [
+      155,
+      "vtJ2579531",
+      "19:00",
+      "20:00",
+      "最右列晚上会"
+    ],
+    [
+      156,
+      "vtJ0579531",
+      "08:30",
+      "09:30",
+      "早上会"
+    ]
+  ],
+  "dialogsDuringJump": 0
+}
