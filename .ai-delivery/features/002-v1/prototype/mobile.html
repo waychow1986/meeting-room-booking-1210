@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会议室预订 · 手机预览</title>
+<link rel="stylesheet" href="styles.css">
+<script src="data.js"></script>
+<style>
+  .phones { display: flex; flex-wrap: wrap; gap: 24px; }
+  .phone { flex: 0 0 auto; }
+  .phone .cap { font-size: 13px; color: var(--gray-700); margin-bottom: 6px; font-weight: 600; max-width: 395px; }
+  .phone iframe { width: 395px; height: 687px; border: 10px solid #111827; border-radius: 28px; background: #fff; }
+</style>
+</head>
+<body>
+<script>protoBar('mobile.html', []);</script>
+<main class="wrap">
+  <h1>手机预览（375×667）</h1>
+  <p class="muted">每个框都是首页按手机宽度显示，可以直接点。手机上“我今天的预订”每条占一整行、高度不小于 48 像素，主题最多两行；点一条后，下面的会议室页签切到该会议室，时段列表滚到那一条并闪一下。</p>
+  <div class="phones">
+    <div class="phone"><div class="cap">今天有 3 条（点一条试试）</div><iframe src="index.html?state=normal" title="今天有 3 条"></iframe></div>
+    <div class="phone"><div class="cap">点“洽谈室 18:00–19:00”后：页签切到洽谈室，滚到那一条</div><iframe src="index.html?state=jump" title="点一条后"></iframe></div>
+    <div class="phone"><div class="cap">数据很多：7 条，先显示 4 条 <span class="tbd" title="待定 R3">待定</span></div><iframe src="index.html?state=many" title="数据很多"></iframe></div>
+    <div class="phone"><div class="cap">点最右边会议室那条后：页签横向滚到“电话间 2”</div><iframe src="index.html?state=jumpfar" title="点最右边那条后"></iframe></div>
+    <div class="phone"><div class="cap">在看明天：这块仍是今天的</div><iframe src="index.html?state=other" title="在看明天"></iframe></div>
+    <div class="phone"><div class="cap">没有：不显示这块</div><iframe src="index.html?state=none" title="没有"></iframe></div>
+  </div>
+</main>
+</body>
+</html>

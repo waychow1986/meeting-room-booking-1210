@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会议室预订 · 日程</title>
+<link rel="stylesheet" href="styles.css">
+<script src="data.js"></script>
+</head>
+<body>
+<script>
+protoBar('index.html', [
+  ['normal', '今天有 3 条'], ['jump', '点一条后（要往下滚）'], ['one', '只有 1 条'], ['none', '没有（不显示这块）'],
+  ['other', '在看明天'], ['many', '数据很多（7 条，折叠）'], ['jumpfar', '点一条后（要横向滚）'],
+  ['cancel', '在表里取消其中一条后'], ['cancellast', '取消唯一的一条后'], ['error', '加载失败']
+], {
+  normal: '本设备今天订了 6 条：10:00 那条已结束、15:30 那条已取消、17:00 培训室那条是别的电脑上同名“李娜”订的，都不列；13:30–14:30 正在进行中，列出。明天的那条也不列。点任意一条试试跳转。',
+  jump: '演示点了“洽谈室 18:00–19:00”之后：日程表滚到那一格，并用绿色外框闪一下（约 2 秒）<span class="tbd" title="待定 R2：跳到后目标格闪一下绿色外框约 2 秒，不自动打开详情">待定</span>。',
+  one: '只有一条时也显示这块。可以点开表里的那一格（大会议室 16:00）把它取消，看这块消失。',
+  none: '本设备今天订过的都已结束或已取消（或者从没订过）：顶部完全不出现这块，页面和改动前一样。',
+  other: '在看 12月11日 的日程：顶部仍显示今天的这块（Q1 已定）。点一条会切回今天的日程并跳到它的位置。',
+  many: '12 间会议室、本设备今天 7 条：先显示 4 条，其余点“展开”<span class="tbd" title="待定 R3">待定</span>。最后两条在表格最右边，要横向滚动才看得到。',
+  jumpfar: '演示点了“电话间 2 19:00–20:00”之后：表格同时横向、纵向滚动，把最右边那一列的那一格带到可视区域中间。',
+  cancel: '演示在表里点开“大会议室 16:00 明年 Q1 规划评审”并确认取消后：日程重新加载，这块只剩 2 条。',
+  cancellast: '演示取消了这块里唯一的一条后：这块整块消失。',
+  error: '日程没有加载出来时，这块也不显示，只显示现有的“重试”提示 <span class="tbd" title="待定 R4：加载失败时不显示这块，也不单独提示">待定</span>。'
+});
+</script>
+
+<header class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">订</span>会议室预订</a>
+  <span class="spacer"></span>
+  <a class="btn primary sm" href="#" onclick="toast('原型：预订页沿用现有页面，本次不改');return false;">＋ 预订</a>
+</div></header>
+
+<main class="wrap">
+  <!-- 本次新增：我今天的预订（没有时整块不输出） -->
+  <div id="myToday"></div>
+
+  <div class="datebar">
+    <h1 class="date-title m0" id="dateTitle"></h1>
+    <a class="btn sm" id="prevDay">‹ 前一天</a>
+    <a class="btn sm" id="todayBtn">今天</a>
+    <a class="btn sm" id="nextDay">后一天 ›</a>
+    <input type="date" id="datePick" aria-label="选择日期">
+  </div>
+  <div id="pastNote"></div>
+  <div class="legend" aria-label="图例">
+    <span><i class="lg-free"></i>空着（点一下预订）</span>
+    <span><i class="lg-booked"></i>被订了</span>
+    <span><i class="lg-mine"></i>本设备订的</span>
+    <span><i class="cell-past"></i>已过去，不能订</span>
+    <span><b class="now-tag">—</b> 现在</span>
+  </div>
+  <div id="content"></div>
+</main>
+
+<footer class="footer">
+  <a href="#" onclick="return false;">会议室管理</a>
+  <div class="sub">只能取消在本设备、本浏览器上订的预订；换设备或清除浏览器数据后不能再取消。</div>
+</footer>
+
+<div class="mask" id="mask"><div class="dialog" id="dialog" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var state = q('state') || 'normal';
+var rooms = ROOMS, bookings = BOOKINGS;
+if (state === 'many' || state === 'jumpfar') { var md = manyData(); rooms = md.rooms; bookings = md.bookings; }
+if (state === 'one' || state === 'cancellast') bookings.forEach(function (b) { if (b.date === NOW.date && b.mine && b.id !== 103) b.mine = false; });
+if (state === 'none') bookings.forEach(function (b) { if (b.id === 103 || b.id === 105 || b.id === 109) b.mine = false; });
+var date = q('date') || (state === 'other' ? addDays(NOW.date, 1) : NOW.date);
+var SLOTS = []; for (var t = DAY_START; t < DAY_END; t += STEP) SLOTS.push(t);
+var curRoom = +(q('room') || (rooms[0] && rooms[0].id));
+var expanded = false;
+var FOLD_AT = 4; // 待定 R3
+
+function link(d) { return 'index.html?state=' + state + '&date=' + d; }
+function isMobile() { return window.matchMedia('(max-width: 640px)').matches; }
+function roomOrder(id) { for (var i = 0; i < rooms.length; i++) if (rooms[i].id === id) return i; return 999; }
+
+// 这块要列的：本设备订的、今天的、有效的、结束时间晚于“现在”的；会议室已删除的不列
+function myToday() {
+  return bookings.filter(function (b) {
+    return b.mine && !b.cancelled && b.date === NOW.date && !hasEnded(b) && roomOrder(b.room) < 999;
+  }).sort(function (a, b) { return toMin(a.s) - toMin(b.s) || roomOrder(a.room) - roomOrder(b.room); });
+}
+</script>
+<script>
+function renderMyToday() {
+  var box = document.getElementById('myToday');
+  var list = state === 'error' ? [] : myToday(); // 待定 R4：加载失败时不显示
+  if (!list.length) { box.innerHTML = ''; return; } // 没有就整块不出现（AC3）
+  var onToday = date === NOW.date;
+  var h = '<section class="my-today" aria-labelledby="mtTitle"><div class="mt-head"><h2 id="mtTitle">我今天的预订</h2>'
+    + '<span class="mt-sub">' + esc(dateLabel(NOW.date)) + ' · ' + list.length + ' 条还没结束'
+    + (onToday ? '' : ' · 你正在看 ' + esc(dateLabel(date)) + '，点一条回到今天的日程') + '</span>'
+    + '<span class="tbd" title="待定 R5：这块放在日期栏之上、页面最顶部；标题旁显示日期和条数">待定</span></div><ul class="mt-list">';
+  list.forEach(function (b, i) {
+    var hidden = !expanded && i >= FOLD_AT;
+    var live = hasStarted(b);
+    var rn = roomName(b.room, rooms);
+    h += '<li' + (hidden ? ' hidden' : '') + '><button type="button" class="mt-item" onclick="jumpTo(' + b.id + ')" aria-label="' + esc(rn + ' ' + b.s + '–' + b.e + ' ' + b.topic + (live ? ' 进行中' : '') + '，在日程表中查看') + '">'
+      + '<span class="mt-main"><div><span class="mt-time">' + b.s + '–' + b.e + '</span><span class="mt-room">' + esc(rn) + '</span>'
+      + (live ? '<span class="live-tag">进行中</span> <span class="tbd" title="待定 R1：已开始、还没结束的预订标“进行中”">待定</span>' : '') + '</div>'
+      + '<div class="mt-topic" title="' + esc(b.topic) + '">' + esc(b.topic) + '</div></span>'
+      + '<span class="mt-go" aria-hidden="true">在表中查看 ›</span><span class="mt-chev" aria-hidden="true">›</span></button></li>';
+  });
+  h += '</ul>';
+  if (list.length > FOLD_AT) {
+    h += '<div class="mt-more"><button type="button" class="btn sm" onclick="expanded=!expanded;renderMyToday()">'
+      + (expanded ? '收起' : '展开其余 ' + (list.length - FOLD_AT) + ' 条') + '</button> <span class="tbd" title="待定 R3：超过 4 条时先显示 4 条，其余点“展开”">待定</span></div>';
+  }
+  box.innerHTML = h + '</section>';
+}
+
+function renderHeader() {
+  document.getElementById('dateTitle').innerHTML = esc(dateLabel(date)) + (date === NOW.date ? ' <span class="today-tag">今天</span>' : '');
+  document.getElementById('prevDay').href = link(addDays(date, -1));
+  document.getElementById('nextDay').href = link(addDays(date, 1));
+  document.getElementById('todayBtn').href = link(NOW.date);
+  var dp = document.getElementById('datePick'); dp.value = date;
+  dp.onchange = function () { if (dp.value) location.href = link(dp.value); };
+  document.getElementById('pastNote').innerHTML = date < NOW.date ? '<div class="notice info small" role="status">这是过去的日期，只能查看，不能预订。</div>' : '';
+}
+
+function dayBookings(roomId) { return bookings.filter(function (b) { return b.room === roomId && b.date === date && !b.cancelled; }); }
+function bookingAt(roomId, m) { var l = dayBookings(roomId); for (var i = 0; i < l.length; i++) if (toMin(l[i].s) <= m && m < toMin(l[i].e)) return l[i]; return null; }
+function isNowRow(m) { return date === NOW.date && m <= NOW.min && NOW.min < m + STEP; }
+function isPastSlot(m) { if (date !== NOW.date) return date < NOW.date; return m + STEP <= NOW.min; }
+
+function renderTable() {
+  var c = document.getElementById('content');
+  if (state === 'error') {
+    c.innerHTML = '<div class="empty" role="alert"><div class="icon">⚠️</div><h2>日程没有加载出来</h2><p class="muted">可能是网络或服务暂时有问题，请稍后重试。</p><a class="btn primary" href="index.html?state=normal">重试</a></div>';
+    return;
+  }
+  var h = '<div class="desktop-view"><div class="grid-scroll" id="gridScroll"><table class="grid' + (rooms.length > 8 ? ' many' : '') + '"><thead><tr><th class="tcol">时间</th>';
+  rooms.forEach(function (r) { h += '<th>' + esc(r.name) + '<span class="cap">能坐 ' + r.cap + ' 人</span></th>'; });
+  h += '</tr></thead><tbody>';
+  var skip = {};
+  SLOTS.forEach(function (m) {
+    h += '<tr' + (isNowRow(m) ? ' class="now-row"' : '') + '><th class="tcol">' + fmt(m) + (isNowRow(m) ? '<br><span class="now-tag">现在</span>' : '') + '</th>';
+    rooms.forEach(function (r) {
+      if (skip[r.id + '-' + m]) return;
+      var b = bookingAt(r.id, m);
+      if (b) {
+        var span = (toMin(b.e) - m) / STEP;
+        for (var k = 1; k < span; k++) skip[r.id + '-' + (m + k * STEP)] = 1;
+        h += '<td class="bk" rowspan="' + span + '"><button type="button" class="bk-card' + (b.mine ? ' mine' : '') + (hasEnded(b) ? ' past' : '') + (span === 1 ? ' short' : '') +
+          '" data-bid="' + b.id + '" onclick="openBooking(' + b.id + ')" title="' + esc(b.topic + ' · ' + b.who + ' · ' + b.s + '–' + b.e) + '"><span class="t">' + esc(b.topic) + '</span><span class="w">' + esc(b.who) +
+          (b.mine ? '<span class="mine-tag">我订的</span>' : '') + ' · ' + b.s + '–' + b.e + '</span></button></td>';
+      } else if (isPastSlot(m)) {
+        h += '<td class="cell-past" title="已过去"></td>';
+      } else {
+        h += '<td><button type="button" class="cell-free" onclick="toast(\'原型：预订页沿用现有页面，本次不改\')">＋ 预订 ' + fmt(m) + '</button></td>';
+      }
+    });
+    h += '</tr>';
+  });
+  h += '</tbody></table></div></div>';
+  // 手机：会议室页签 + 时段列表
+  if (!rooms.some(function (r) { return r.id === curRoom; })) curRoom = rooms[0].id;
+  h += '<div class="mobile-view"><div class="room-tabs" id="roomTabs" role="tablist">';
+  rooms.forEach(function (r) { h += '<button type="button" role="tab" class="room-tab' + (r.id === curRoom ? ' on' : '') + '" data-room="' + r.id + '" onclick="pickRoom(' + r.id + ')">' + esc(r.name) + ' <span class="cap">' + r.cap + '人</span></button>'; });
+  h += '</div><div class="slot-list" role="tabpanel">';
+  for (var i = 0; i < SLOTS.length;) {
+    var m = SLOTS[i], b = bookingAt(curRoom, m);
+    if (b) {
+      h += '<div class="slot booked' + (b.mine ? ' mine' : '') + (isNowRow(m) ? ' now' : '') + '" role="button" tabindex="0" data-bid="' + b.id + '" onclick="openBooking(' + b.id + ')"><span class="time">' + b.s + '–' + b.e + '</span><span class="body"><div class="t">' + esc(b.topic) + '</div><div class="w">' + esc(b.who) + (b.mine ? ' <span class="mine-tag">我订的</span>' : '') + '</div></span><span class="chev">›</span></div>';
+      i += Math.max(1, (toMin(b.e) - m) / STEP);
+    } else if (isPastSlot(m)) {
+      h += '<div class="slot past"><span class="time">' + fmt(m) + '–' + fmt(m + STEP) + '</span><span class="body">已过去</span></div>'; i++;
+    } else {
+      h += '<div class="slot free' + (isNowRow(m) ? ' now' : '') + '"><span class="time">' + fmt(m) + '–' + fmt(m + STEP) + '</span><span class="body">空着' + (isNowRow(m) ? ' · 正在进行的这一格' : '') + '</span><button type="button" class="btn sm primary" onclick="toast(\'原型：预订页沿用现有页面，本次不改\')">预订</button></div>'; i++;
+    }
+  }
+  h += '</div><p class="small muted slot-hint">连续多格：先点开始的那一格，在预订页里选结束时间。</p></div>';
+  c.innerHTML = h;
+}
+function pickRoom(id) { curRoom = id; history.replaceState(null, '', link(date) + '&room=' + id); renderTable(); }
+function renderAll() { renderHeader(); renderMyToday(); renderTable(); }
+</script>
+<script>
+// 点一条：切到今天 → 滚到该预订在表中的位置 → 闪一下（待定 R2）；不打开详情
+function jumpTo(id) {
+  if (date !== NOW.date) { // Q1 已定：在别的日期上点，先切回今天
+    location.href = 'index.html?state=' + state + '&date=' + NOW.date + '&focus=' + id;
+    return;
+  }
+  var b = bookings.filter(function (x) { return x.id === id; })[0];
+  var el;
+  if (isMobile()) {
+    if (curRoom !== b.room) pickRoom(b.room);
+    var tabs = document.getElementById('roomTabs'), tab = tabs.querySelector('[data-room="' + b.room + '"]');
+    tabs.scrollLeft = tab.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2;
+    el = document.querySelector('.mobile-view .slot[data-bid="' + id + '"]');
+  } else {
+    el = document.querySelector('.desktop-view .bk-card[data-bid="' + id + '"]');
+  }
+  if (!el) return;
+  el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+  el.classList.remove('jump-hl'); void el.offsetWidth; el.classList.add('jump-hl');
+  setTimeout(function () { el.classList.remove('jump-hl'); }, 2100);
+}
+
+// —— 详情与取消（现有行为，原样保留） ——
+function findB(id) { return bookings.filter(function (x) { return x.id === id; })[0]; }
+function showDlg(h) { document.getElementById('dialog').innerHTML = h; document.getElementById('mask').className = 'mask show'; }
+function closeDlg() { document.getElementById('mask').className = 'mask'; }
+function openBooking(id) {
+  var b = findB(id);
+  var h = '<h2>' + esc(b.topic) + '</h2><dl><dt>会议室</dt><dd>' + esc(roomName(b.room, rooms)) + '</dd><dt>时间</dt><dd>' + esc(dateLabel(b.date)) + ' ' + b.s + '–' + b.e + '</dd><dt>预订人</dt><dd>' + esc(b.who) + (b.mine ? ' <span class="detail-tag">本设备订的</span>' : '') + '</dd></dl>';
+  if (b.mine && !hasStarted(b)) h += '<div class="actions"><button class="btn" onclick="closeDlg()">关闭</button><button class="btn danger" onclick="confirmCancel(' + id + ')">取消这条预订</button></div>';
+  else if (b.mine) h += '<div class="notice warn small">这条预订已经开始，不能取消。</div><div class="actions"><button class="btn" onclick="closeDlg()">关闭</button></div>';
+  else h += '<div class="notice info small">这条预订不是在本设备上订的，不能在这里取消。需要用这个时段请直接联系 ' + esc(b.who) + '。</div><div class="actions"><button class="btn" onclick="closeDlg()">关闭</button></div>';
+  showDlg(h);
+}
+function confirmCancel(id) {
+  var b = findB(id);
+  showDlg('<h2>确定取消这条预订？</h2><p>' + esc(roomName(b.room, rooms)) + ' · ' + esc(dateLabel(b.date)) + ' ' + b.s + '–' + b.e + '<br>「' + esc(b.topic) + '」</p><p class="small muted">取消后这个时段恢复为空着，别人可以预订。取消后不能撤回。</p>'
+    + '<div class="actions"><button class="btn" onclick="openBooking(' + id + ')">不取消</button><button class="btn danger" onclick="doCancel(' + id + ')">确定取消</button></div>');
+}
+// 取消后重新加载日程：表格和“我今天的预订”一起按当时重新列出（AC6）
+function doCancel(id) { findB(id).cancelled = true; closeDlg(); renderAll(); toast('已取消，该时段恢复为空着'); }
+document.getElementById('mask').onclick = function (e) { if (e.target.id === 'mask') closeDlg(); };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDlg(); });
+
+renderAll();
+var focusId = +q('focus');
+if (state === 'jump') focusId = 109;
+if (state === 'jumpfar') focusId = bookings.filter(function (b) { return b.mine; }).pop().id;
+if (focusId) setTimeout(function () { jumpTo(focusId); }, 150);
+if (state === 'cancel' || state === 'cancellast') doCancel(103);
+</script>
+</body>
+</html>
