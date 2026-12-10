@@ -1,0 +1,81 @@
+{
+  "fail1440": {
+    "info": {
+      "containerHTMLLength": 0,
+      "hasTitleText": false,
+      "head": null,
+      "items": [],
+      "more": null,
+      "sectionRect": null,
+      "datebarRect": {
+        "x": 136,
+        "y": 71,
+        "w": 1168,
+        "h": 40
+      },
+      "docScrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1": "日程",
+      "url": "/"
+    },
+    "body": "日程\n‹ 前一天\n今天\n后一天 ›\n空着（点一下预订）\n被订了\n本设备订的\n已过去，不能订\n— 现在\n⚠️\n日程没有加载出来\n\n可能是网络或服务暂时有问题，请稍后重试。\n\n重试"
+  },
+  "fail390": {
+    "info": {
+      "containerHTMLLength": 0,
+      "hasTitleText": false,
+      "head": null,
+      "items": [],
+      "more": null,
+      "sectionRect": null,
+      "datebarRect": {
+        "x": 12,
+        "y": 69,
+        "w": 366,
+        "h": 123
+      },
+      "docScrollWidth": 390,
+      "clientWidth": 390,
+      "h1": "日程",
+      "url": "/"
+    },
+    "body": "日程\n‹ 前一天\n今天\n后一天 ›\n空着（点一下预订）\n被订了\n本设备订的\n已过去，不能订\n— 现在\n⚠️\n日程没有加载出来\n\n可能是网络或服务暂时有问题，请稍后重试。\n\n重试"
+  },
+  "afterRetry": {
+    "containerHTMLLength": 599,
+    "hasTitleText": true,
+    "head": "我今天的预订\n5月12日 周二 · 1 条还没结束",
+    "items": [
+      {
+        "visible": true,
+        "text": "18:00–19:00vtN8d0153 | 重试后出现 | ›",
+        "aria": "vtN8d0153 18:00–19:00 重试后出现，在日程表中查看",
+        "title": "重试后出现",
+        "rect": {
+          "x": 28,
+          "y": 112,
+          "w": 337,
+          "h": 60
+        },
+        "live": false
+      }
+    ],
+    "more": null,
+    "sectionRect": {
+      "x": 12,
+      "y": 69,
+      "w": 366,
+      "h": 114
+    },
+    "datebarRect": {
+      "x": 12,
+      "y": 197,
+      "w": 366,
+      "h": 123
+    },
+    "docScrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "5月12日 周二 今天",
+    "url": "/"
+  }
+}

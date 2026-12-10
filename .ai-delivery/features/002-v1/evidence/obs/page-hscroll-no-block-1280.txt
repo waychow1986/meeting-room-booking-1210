@@ -1,0 +1,24 @@
+{
+  sw: 1446,
+  cw: 1280,
+  bodySW: 1280,
+  n: 177,
+  first: [
+    'TABLE.grid many right=1557 vis=visible disp=table',
+    'THEAD. right=1557 vis=visible disp=table-header-group',
+    'TR. right=1557 vis=visible disp=table-row',
+    'TH. right=1336 vis=visible disp=table-cell',
+    'SPAN.cap right=1329 vis=visible disp=block',
+    'TH. right=1446 vis=visible disp=table-cell',
+    'SPAN.cap right=1439 vis=visible disp=block',
+    'TH. right=1557 vis=visible disp=table-cell',
+    'SPAN.cap right=1550 vis=visible disp=block',
+    'TBODY. right=1557 vis=visible disp=table-row-group',
+    'TR. right=1557 vis=visible disp=table-row',
+    'TD.cell-past right=1336 vis=visible disp=table-cell',
+    'TD.cell-past right=1446 vis=visible disp=table-cell',
+    'SPAN.sr-only right=1336 vis=visible disp=block',
+    'TD.cell-past right=1557 vis=visible disp=table-cell'
+  ]
+}
+scrollX 166

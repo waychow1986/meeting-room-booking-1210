@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "写出首页“我今天的预订”的规格：19 条功能需求（含已答的 Q1 与原型待定规则 R1～R5）、补充验收标准 AC8～AC12 及 AC1～AC12 覆盖表、10 条观感检查点，无阻塞产品问题。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/002-v1/spec.md"]
+}

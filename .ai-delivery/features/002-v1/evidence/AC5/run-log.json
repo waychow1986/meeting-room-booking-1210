@@ -1,0 +1,489 @@
+{
+  "steps": [
+    {
+      "step": "375x667 打开 /?room=第1间（5 条，折叠）",
+      "head": "我今天的预订\n7月14日 周二 · 5 条还没结束",
+      "layout": {
+        "docSW": 375,
+        "cw": 375,
+        "overlap": false,
+        "items": [
+          {
+            "text": "10:00–11:00vtM03db766 | 第一间会 | ›",
+            "w": 322,
+            "h": 60,
+            "left": 28,
+            "right": 350
+          },
+          {
+            "text": "12:00–12:30vtM13db766 | 和星辰科技沟通明年合同续签与报价调整的细节问题第二轮请各位提前准备好材料并准时到场谢谢大家配合一下下 | ›",
+            "w": 322,
+            "h": 99,
+            "left": 28,
+            "right": 350
+          },
+          {
+            "text": "14:00–15:00vtM13db766 | 第二间下午会 | ›",
+            "w": 322,
+            "h": 60,
+            "left": 28,
+            "right": 350
+          },
+          {
+            "text": "16:00–17:00vtM03db766 | 第一间傍晚会 | ›",
+            "w": 322,
+            "h": 60,
+            "left": 28,
+            "right": 350
+          }
+        ],
+        "topics": [
+          {
+            "text": "第一间会",
+            "clipped": false,
+            "lines": 1
+          },
+          {
+            "text": "和星辰科技沟通明年合同续签与报价调整的细节问题第二轮请各位提前准备好材料并准时到场谢谢大家配合一下下",
+            "clipped": false,
+            "lines": 3
+          },
+          {
+            "text": "第二间下午会",
+            "clipped": false,
+            "lines": 1
+          },
+          {
+            "text": "第一间傍晚会",
+            "clipped": false,
+            "lines": 1
+          }
+        ],
+        "section": [
+          12,
+          363
+        ],
+        "toggle": {
+          "text": "展开其余 1 条",
+          "w": 322,
+          "h": 44,
+          "secW": 351,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "step": "点“展开其余 1 条”",
+      "layout": {
+        "docSW": 375,
+        "cw": 375,
+        "overlap": false,
+        "items": [
+          {
+            "text": "10:00–11:00vtM03db766 | 第一间会 | ›",
+            "w": 322,
+            "h": 60,
+            "left": 28,
+            "right": 350
+          },
+          {
+            "text": "12:00–12:30vtM13db766 | 和星辰科技沟通明年合同续签与报价调整的细节问题第二轮请各位提前准备好材料并准时到场谢谢大家配合一下下 | ›",
+            "w": 322,
+            "h": 99,
+            "left": 28,
+            "right": 350
+          },
+          {
+            "text": "14:00–15:00vtM13db766 | 第二间下午会 | ›",
+            "w": 322,
+            "h": 60,
+            "left": 28,
+            "right": 350
+          },
+          {
+            "text": "16:00–17:00vtM03db766 | 第一间傍晚会 | ›",
+            "w": 322,
+            "h": 60,
+            "left": 28,
+            "right": 350
+          },
+          {
+            "text": "19:00–20:00vtM23db766 | 最后一间晚上会 | ›",
+            "w": 322,
+            "h": 60,
+            "left": 28,
+            "right": 350
+          }
+        ],
+        "topics": [
+          {
+            "text": "第一间会",
+            "clipped": false,
+            "lines": 1
+          },
+          {
+            "text": "和星辰科技沟通明年合同续签与报价调整的细节问题第二轮请各位提前准备好材料并准时到场谢谢大家配合一下下",
+            "clipped": false,
+            "lines": 3
+          },
+          {
+            "text": "第二间下午会",
+            "clipped": false,
+            "lines": 1
+          },
+          {
+            "text": "第一间傍晚会",
+            "clipped": false,
+            "lines": 1
+          },
+          {
+            "text": "最后一间晚上会",
+            "clipped": false,
+            "lines": 1
+          }
+        ],
+        "section": [
+          12,
+          363
+        ],
+        "toggle": {
+          "text": "收起",
+          "w": 322,
+          "h": 44,
+          "secW": 351,
+          "expanded": "true"
+        }
+      }
+    },
+    {
+      "step": "点“最后一间晚上会” 300ms",
+      "state": {
+        "tabSelected": "true",
+        "tabText": "vtM23db766 5人",
+        "tabInView": false,
+        "slot": {
+          "text": "19:00–20:00 | 最后一间晚上会 | 手机人 我订的 | ›",
+          "aria": "最后一间晚上会，手机人，19:00–20:00，我订的",
+          "inView": false,
+          "rect": [
+            13,
+            756,
+            362,
+            818
+          ],
+          "cls": "slot booked mine jump-hl",
+          "boxShadow": "rgb(22, 163, 74) 0px 0px 0px 3px inset",
+          "outline": "3px none rgb(17, 24, 39)"
+        },
+        "url": "/?date=2111-07-14&room=108",
+        "h1": "7月14日 周二 今天",
+        "dialog": false
+      }
+    },
+    {
+      "step": "点后 800ms",
+      "state": {
+        "tabSelected": "true",
+        "tabText": "vtM23db766 5人",
+        "tabInView": false,
+        "slot": {
+          "text": "19:00–20:00 | 最后一间晚上会 | 手机人 我订的 | ›",
+          "aria": "最后一间晚上会，手机人，19:00–20:00，我订的",
+          "inView": true,
+          "rect": [
+            13,
+            415,
+            362,
+            477
+          ],
+          "cls": "slot booked mine jump-hl",
+          "boxShadow": "rgb(22, 163, 74) 0px 0px 0px 3px inset",
+          "outline": "3px none rgb(17, 24, 39)"
+        },
+        "url": "/?date=2111-07-14&room=108",
+        "h1": "7月14日 周二 今天",
+        "dialog": false
+      }
+    },
+    {
+      "step": "点后 2.6s",
+      "state": {
+        "tabSelected": "true",
+        "tabText": "vtM23db766 5人",
+        "tabInView": false,
+        "slot": {
+          "text": "19:00–20:00 | 最后一间晚上会 | 手机人 我订的 | ›",
+          "aria": "最后一间晚上会，手机人，19:00–20:00，我订的",
+          "inView": true,
+          "rect": [
+            13,
+            415,
+            362,
+            477
+          ],
+          "cls": "slot booked mine",
+          "boxShadow": "none",
+          "outline": "3px none rgb(17, 24, 39)"
+        },
+        "url": "/?date=2111-07-14&room=108",
+        "h1": "7月14日 周二 今天",
+        "dialog": false
+      }
+    },
+    {
+      "step": "回顶部，点 50 字主题那条（第 2 间 12:00）",
+      "state": {
+        "tabSelected": "true",
+        "slotInView": true,
+        "url": "?date=2111-07-14&room=107",
+        "cls": "slot booked mine jump-hl"
+      }
+    },
+    {
+      "step": "刷新后",
+      "layout": {
+        "docSW": 375,
+        "cw": 375,
+        "overlap": false,
+        "items": [
+          {
+            "text": "10:00–11:00vtM03db766 | 第一间会 | ›",
+            "w": 322,
+            "h": 60,
+            "left": 28,
+            "right": 350
+          },
+          {
+            "text": "12:00–12:30vtM13db766 | 和星辰科技沟通明年合同续签与报价调整的细节问题第二轮请各位提前准备好材料并准时到场谢谢大家配合一下下 | ›",
+            "w": 322,
+            "h": 99,
+            "left": 28,
+            "right": 350
+          },
+          {
+            "text": "14:00–15:00vtM13db766 | 第二间下午会 | ›",
+            "w": 322,
+            "h": 60,
+            "left": 28,
+            "right": 350
+          },
+          {
+            "text": "16:00–17:00vtM03db766 | 第一间傍晚会 | ›",
+            "w": 322,
+            "h": 60,
+            "left": 28,
+            "right": 350
+          }
+        ],
+        "topics": [
+          {
+            "text": "第一间会",
+            "clipped": false,
+            "lines": 1
+          },
+          {
+            "text": "和星辰科技沟通明年合同续签与报价调整的细节问题第二轮请各位提前准备好材料并准时到场谢谢大家配合一下下",
+            "clipped": false,
+            "lines": 3
+          },
+          {
+            "text": "第二间下午会",
+            "clipped": false,
+            "lines": 1
+          },
+          {
+            "text": "第一间傍晚会",
+            "clipped": false,
+            "lines": 1
+          }
+        ],
+        "section": [
+          12,
+          363
+        ],
+        "toggle": {
+          "text": "展开其余 1 条",
+          "w": 322,
+          "h": 44,
+          "secW": 351,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "step": "AC12 手机打开 /?date=明天&room=第1间，点“第二间下午会”",
+      "head": "我今天的预订\n7月14日 周二 · 5 条还没结束 · 你正在看 7月15日 周三，点一条回到今天的日程",
+      "h1Before": "7月15日 周三",
+      "state": {
+        "tabSelected": "true",
+        "slotInView": true,
+        "url": "?date=2111-07-14&room=107",
+        "h1": "7月14日 周二 今天",
+        "cls": "slot booked mine jump-hl"
+      }
+    },
+    {
+      "step": "390x844 打开 /",
+      "layout": {
+        "docSW": 390,
+        "cw": 390,
+        "overlap": false,
+        "items": [
+          {
+            "text": "10:00–11:00vtM03db766 | 第一间会 | ›",
+            "w": 337,
+            "h": 60,
+            "left": 28,
+            "right": 365
+          },
+          {
+            "text": "12:00–12:30vtM13db766 | 和星辰科技沟通明年合同续签与报价调整的细节问题第二轮请各位提前准备好材料并准时到场谢谢大家配合一下下 | ›",
+            "w": 337,
+            "h": 99,
+            "left": 28,
+            "right": 365
+          },
+          {
+            "text": "14:00–15:00vtM13db766 | 第二间下午会 | ›",
+            "w": 337,
+            "h": 60,
+            "left": 28,
+            "right": 365
+          },
+          {
+            "text": "16:00–17:00vtM03db766 | 第一间傍晚会 | ›",
+            "w": 337,
+            "h": 60,
+            "left": 28,
+            "right": 365
+          }
+        ],
+        "topics": [
+          {
+            "text": "第一间会",
+            "clipped": false,
+            "lines": 1
+          },
+          {
+            "text": "和星辰科技沟通明年合同续签与报价调整的细节问题第二轮请各位提前准备好材料并准时到场谢谢大家配合一下下",
+            "clipped": false,
+            "lines": 3
+          },
+          {
+            "text": "第二间下午会",
+            "clipped": false,
+            "lines": 1
+          },
+          {
+            "text": "第一间傍晚会",
+            "clipped": false,
+            "lines": 1
+          }
+        ],
+        "section": [
+          12,
+          378
+        ],
+        "toggle": {
+          "text": "展开其余 1 条",
+          "w": 337,
+          "h": 44,
+          "secW": 366,
+          "expanded": "false"
+        }
+      }
+    }
+  ],
+  "bookings": [
+    [
+      157,
+      "vtM03db766",
+      106,
+      "10:00",
+      "11:00",
+      "第一间会"
+    ],
+    [
+      158,
+      "vtM13db766",
+      107,
+      "12:00",
+      "12:30",
+      "和星辰科技沟通明年合同续签与报价调整的细节问题第二轮请各位提前准备好材料并准时到场谢谢大家配合一下下"
+    ],
+    [
+      159,
+      "vtM13db766",
+      107,
+      "14:00",
+      "15:00",
+      "第二间下午会"
+    ],
+    [
+      160,
+      "vtM03db766",
+      106,
+      "16:00",
+      "17:00",
+      "第一间傍晚会"
+    ],
+    [
+      161,
+      "vtM23db766",
+      108,
+      "19:00",
+      "20:00",
+      "最后一间晚上会"
+    ]
+  ],
+  "hitTest": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "tabBefore": {
+    "sel": "false",
+    "inView": false,
+    "left": 2898
+  },
+  "dialogs": 0,
+  "desktop7": {
+    "folded": {
+      "head": "我今天的预订\n7月14日 周二 · 7 条还没结束",
+      "more": "展开其余 3 条",
+      "visible": [
+        "08:00–08:30vtM23db766进行中 桌面第1条",
+        "09:00–09:30vtM23db766 桌面第2条",
+        "10:00–10:30vtM23db766 桌面第3条",
+        "11:00–11:30vtM23db766 桌面第4条"
+      ],
+      "total": 7
+    },
+    "expanded": {
+      "head": "我今天的预订\n7月14日 周二 · 7 条还没结束",
+      "more": "收起",
+      "visible": [
+        "08:00–08:30vtM23db766进行中 桌面第1条",
+        "09:00–09:30vtM23db766 桌面第2条",
+        "10:00–10:30vtM23db766 桌面第3条",
+        "11:00–11:30vtM23db766 桌面第4条",
+        "13:00–13:30vtM23db766 桌面第5条",
+        "15:00–15:30vtM23db766 桌面第6条",
+        "17:00–17:30vtM23db766 桌面第7条"
+      ],
+      "total": 7
+    },
+    "collapsed": {
+      "head": "我今天的预订\n7月14日 周二 · 7 条还没结束",
+      "more": "展开其余 3 条",
+      "visible": [
+        "08:00–08:30vtM23db766进行中 桌面第1条",
+        "09:00–09:30vtM23db766 桌面第2条",
+        "10:00–10:30vtM23db766 桌面第3条",
+        "11:00–11:30vtM23db766 桌面第4条"
+      ],
+      "total": 7
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "按计划实现首页“我今天的预订”：GET /api/schedule 增加 myToday，前端新增该区块（折叠、点一条跳到桌面网格/手机时段并闪框、看别的日期时切回今天）。本次运行：lint、build 通过；单元 23/23 通过（约 0.2 秒，新增 6 个实现前失败）；集成 32/32 通过（dev 实例真实 PostgreSQL，约 4 秒，新增 5 个实现前失败）；新写端到端 11/11 对本机通过（约 4.6 秒，桌面用例在旧前端上 7/8 失败）。未运行：首期已有的端到端用例与冒烟集（由平台在测试环境执行），未在测试环境验证。偏离原型：桌面卡片最小宽 300px（已写入 plan.md 与实现报告）。",
+  "asks": [],
+  "outputs": [
+    "src/routes/schedule.js",
+    "public/js/myToday.js",
+    "public/js/index.js",
+    "public/index.html",
+    "public/styles.css",
+    "test/unit/myToday.test.js",
+    "test/integration/my-today.test.js",
+    "e2e/my-today.spec.js",
+    "e2e/my-today.mobile.spec.js",
+    ".ai-delivery/features/002-v1/plan.md",
+    ".ai-delivery/features/002-v1/reports/implementation.md",
+    ".ai-delivery/features/002-v1/reports/screenshots"
+  ]
+}

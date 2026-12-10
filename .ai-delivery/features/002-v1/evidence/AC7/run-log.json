@@ -1,0 +1,69 @@
+{
+  "afterSubmitUrl": "/book.html?room=109&date=2111-08-11&start=14:00",
+  "afterSubmit": {
+    "containerHTMLLength": null,
+    "hasTitleText": false,
+    "head": null,
+    "items": [],
+    "more": null,
+    "sectionRect": null,
+    "datebarRect": null,
+    "docScrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "预订成功",
+    "url": "/book.html?room=109&date=2111-08-11&start=14:00"
+  },
+  "home": {
+    "containerHTMLLength": 604,
+    "hasTitleText": true,
+    "head": "我今天的预订\n8月11日 周二 · 1 条还没结束",
+    "items": [
+      {
+        "visible": true,
+        "text": "14:00–15:00vtX0390eea | 页面预订的会 | 在表中查看 ›",
+        "aria": "vtX0390eea 14:00–15:00 页面预订的会，在日程表中查看",
+        "title": "页面预订的会",
+        "rect": {
+          "x": 154,
+          "y": 116,
+          "w": 373,
+          "h": 60
+        },
+        "live": false
+      }
+    ],
+    "more": null,
+    "sectionRect": {
+      "x": 136,
+      "y": 71,
+      "w": 1168,
+      "h": 118
+    },
+    "datebarRect": {
+      "x": 136,
+      "y": 203,
+      "w": 1168,
+      "h": 40
+    },
+    "docScrollWidth": 1572,
+    "clientWidth": 1440,
+    "h1": "8月11日 周二 今天",
+    "url": "/"
+  },
+  "conflictText": "预订会议室\n和已有的预订撞了，没有预订成功。\n页面用户 订的「页面预订的会」，vtX0390eea 8月11日 周二 14:00–15:00\n看这间会议室的空闲时段\n会议室\nvt大会议室（能坐 20 人）\nvt小会议室A（能坐 6 人）\nvt洽谈室改（能坐 8 人）\nvt二二二二二二二二二二二二二二二二二二（能坐 1 人）\nvt九九九（能坐 3 人）\nvtA甲c8ecac（能坐 6 人）\nvtB乙c8ecac（能坐 8 人）\nvtC丙c8ecac（能坐 4 人）\nvtA甲6e4a2f（能坐 6 人）\nvtB乙6e4a2f（能坐 8 人）\nvtC丙6e4a2f（能坐 4 人）\nvtA改名3608",
+  "invalidDate": {
+    "url": "/?date=2111-02-30",
+    "h1": "8月11日 周二 今天"
+  },
+  "beforeJump": {
+    "scrollX": 0,
+    "docSW": 1572,
+    "cw": 1440
+  },
+  "afterJump": {
+    "scrollX": 132,
+    "docSW": 1572,
+    "cw": 1440,
+    "h1Left": 4
+  }
+}

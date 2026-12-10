@@ -3,14 +3,20 @@ import {
   $, api, esc, fmt, toMin, dateLabel, addDays, isDate, param, toast, openDialog, closeDialog,
   STEP, DAY_START, DAY_END,
 } from './common.js';
+import { myTodayHtml } from './myToday.js';
 
 const SLOTS = [];
 for (let t = DAY_START; t < DAY_END; t += STEP) SLOTS.push(t);
 
 let data = null; // GET /api/schedule 的结果
 let curRoom = null; // 手机视图选中的会议室 id
+let mtExpanded = false; // “我今天的预订”是否已展开
+let loadSeq = 0; // 只采用最后一次取数的结果
+let hlTimer;
 
-const reqDate = param('date');
+let viewDate = param('date');
+const mobileMq = matchMedia('(max-width: 640px)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function link(d) { return '/?date=' + d; }
 
@@ -112,14 +118,24 @@ function render() {
   c.innerHTML = renderDesktop(rooms) + renderMobile(rooms);
 }
 
+function renderMyToday() {
+  $('myToday').innerHTML = myTodayHtml({
+    today: data.today, date: data.date, items: Array.isArray(data.myToday) ? data.myToday : [], expanded: mtExpanded,
+  });
+}
+
 function showError() {
+  $('myToday').innerHTML = '';
   $('content').innerHTML = '<div class="empty" role="alert"><div class="icon" aria-hidden="true">⚠️</div><h2>日程没有加载出来</h2><p class="muted">可能是网络或服务暂时有问题，请稍后重试。</p><button type="button" class="btn primary" id="retry">重试</button></div>';
   $('retry').addEventListener('click', () => load());
 }
 
 async function load() {
-  const date = isDate(reqDate) ? reqDate : '';
+  const seq = ++loadSeq;
+  const date = isDate(viewDate) ? viewDate : '';
+  $('myToday').innerHTML = '';
   const res = await api('GET', '/api/schedule' + (date ? '?date=' + date : ''));
+  if (seq !== loadSeq) return;
   if (!res.ok) {
     if (res.status === 400 && date) { location.replace('/'); return; }
     showError();
@@ -130,9 +146,57 @@ async function load() {
     const q = Number(param('room'));
     curRoom = data.rooms.some((r) => r.id === q) ? q : (data.rooms[0]?.id ?? null);
   }
+  mtExpanded = false;
   renderHeader();
+  renderMyToday();
   render();
 }
+
+// —— 我今天的预订：点一条跳到它在表里的位置 ——
+async function jumpTo(id) {
+  if (data.date !== data.today) {
+    // 正在看别的日期：切回今天的日程（与点“今天”相同），后退可回到原来的日期
+    history.pushState(null, '', link(data.today));
+    viewDate = data.today;
+    await load();
+    if (!data || data.date !== data.today) return;
+  }
+  const b = data.bookings.find((x) => x.id === id);
+  if (!b) return; // 别处已取消、会议室已删除等：只显示今天，不定位
+  let target;
+  if (mobileMq.matches) {
+    curRoom = b.roomId;
+    history.replaceState(null, '', `/?date=${data.date}&room=${curRoom}`);
+    render();
+    const tab = $('content').querySelector(`.mobile-view [data-pick-room="${curRoom}"]`);
+    if (tab) tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' });
+    target = $('content').querySelector(`.mobile-view .slot[data-booking-id="${id}"]`);
+  } else {
+    target = $('content').querySelector(`.desktop-view .bk-card[data-booking-id="${id}"]`);
+  }
+  if (!target) return;
+  target.scrollIntoView({ block: 'center', inline: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  target.focus({ preventScroll: true });
+  target.classList.remove('jump-hl');
+  void target.offsetWidth; // 重新播放闪框
+  target.classList.add('jump-hl');
+  clearTimeout(hlTimer);
+  hlTimer = setTimeout(() => target.classList.remove('jump-hl'), 2100);
+}
+
+$('myToday').addEventListener('click', (e) => {
+  const toggle = e.target.closest('[data-mt-toggle]');
+  if (toggle) {
+    mtExpanded = !mtExpanded;
+    renderMyToday();
+    const again = $('myToday').querySelector('[data-mt-toggle]');
+    if (again) again.focus();
+    return;
+  }
+  const item = e.target.closest('[data-jump-id]');
+  if (item) jumpTo(Number(item.dataset.jumpId));
+});
+window.addEventListener('popstate', () => location.reload());
 
 // —— 详情与取消 ——
 function findBooking(id) { return data.bookings.find((b) => b.id === id); }

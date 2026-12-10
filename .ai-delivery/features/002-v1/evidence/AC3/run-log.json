@@ -1,0 +1,149 @@
+{
+  "neverBooked": {
+    "390": {
+      "containerHTMLLength": 0,
+      "hasTitleText": false,
+      "head": null,
+      "items": [],
+      "more": null,
+      "sectionRect": null,
+      "datebarRect": {
+        "x": 12,
+        "y": 69,
+        "w": 366,
+        "h": 123
+      },
+      "docScrollWidth": 390,
+      "clientWidth": 390,
+      "h1": "5月12日 周二 今天",
+      "url": "/",
+      "myTodayInner": "<div id=\"myToday\"></div>"
+    },
+    "1440": {
+      "containerHTMLLength": 0,
+      "hasTitleText": false,
+      "head": null,
+      "items": [],
+      "more": null,
+      "sectionRect": null,
+      "datebarRect": {
+        "x": 136,
+        "y": 71,
+        "w": 1168,
+        "h": 40
+      },
+      "docScrollWidth": 1534,
+      "clientWidth": 1440,
+      "h1": "5月12日 周二 今天",
+      "url": "/",
+      "myTodayInner": "<div id=\"myToday\"></div>"
+    },
+    "api": []
+  },
+  "onlyEndedCancelledOther": {
+    "390": {
+      "containerHTMLLength": 0,
+      "hasTitleText": false,
+      "head": null,
+      "items": [],
+      "more": null,
+      "sectionRect": null,
+      "datebarRect": {
+        "x": 12,
+        "y": 69,
+        "w": 366,
+        "h": 123
+      },
+      "docScrollWidth": 390,
+      "clientWidth": 390,
+      "h1": "5月12日 周二 今天",
+      "url": "/",
+      "myTodayInner": "<div id=\"myToday\"></div>"
+    },
+    "1440": {
+      "containerHTMLLength": 0,
+      "hasTitleText": false,
+      "head": null,
+      "items": [],
+      "more": null,
+      "sectionRect": null,
+      "datebarRect": {
+        "x": 136,
+        "y": 71,
+        "w": 1168,
+        "h": 40
+      },
+      "docScrollWidth": 1534,
+      "clientWidth": 1440,
+      "h1": "5月12日 周二 今天",
+      "url": "/",
+      "myTodayInner": "<div id=\"myToday\"></div>"
+    },
+    "api": []
+  },
+  "onlyOtherDevice": {
+    "390": {
+      "containerHTMLLength": 0,
+      "hasTitleText": false,
+      "head": null,
+      "items": [],
+      "more": null,
+      "sectionRect": null,
+      "datebarRect": {
+        "x": 12,
+        "y": 69,
+        "w": 366,
+        "h": 123
+      },
+      "docScrollWidth": 390,
+      "clientWidth": 390,
+      "h1": "5月12日 周二 今天",
+      "url": "/",
+      "myTodayInner": "<div id=\"myToday\"></div>"
+    },
+    "1440": {
+      "containerHTMLLength": 0,
+      "hasTitleText": false,
+      "head": null,
+      "items": [],
+      "more": null,
+      "sectionRect": null,
+      "datebarRect": {
+        "x": 136,
+        "y": 71,
+        "w": 1168,
+        "h": 40
+      },
+      "docScrollWidth": 1534,
+      "clientWidth": 1440,
+      "h1": "5月12日 周二 今天",
+      "url": "/",
+      "myTodayInner": "<div id=\"myToday\"></div>"
+    },
+    "api": []
+  },
+  "n2bookings": [
+    [
+      150,
+      "2111-05-12",
+      "08:00",
+      "09:00",
+      "已结束"
+    ],
+    [
+      151,
+      "2111-05-12",
+      "14:00",
+      "15:00",
+      "会取消"
+    ],
+    [
+      152,
+      "2111-05-13",
+      "14:00",
+      "15:00",
+      "明天"
+    ]
+  ],
+  "cancel": 200
+}

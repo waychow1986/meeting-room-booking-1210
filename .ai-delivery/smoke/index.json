@@ -7,6 +7,14 @@
     "source" : {
       "deliveryId" : "DLV-20261210-3DF318D0D5D1"
     },
+    "lastSeconds" : 8
+  }, {
+    "id" : "SMK-002",
+    "title" : "我今天的预订（桌面主路径：列出、不显示、点一条定位、看别的日期、折叠、取消后同步、加载失败）e2e/my-today.spec.js",
+    "command" : "npm ci && npm run test:e2e -- e2e/my-today.spec.js",
+    "source" : {
+      "deliveryId" : "DLV-20261210-D45D01FF0510"
+    },
     "lastSeconds" : null
   } ]
 }

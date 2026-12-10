@@ -210,3 +210,40 @@ body.modal-open { overflow: hidden; }
 .legend i.lg-mine { background: var(--mine); border-color: var(--mine-b); }
 .err-msg:empty { display: none; }
 .time-err { margin: -8px 0 10px; }
+
+/* ===== 首页顶部：我今天的预订 ===== */
+.my-today { background: #fff; border: 1px solid var(--mine-b); border-left: 4px solid var(--green); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+.my-today .mt-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 8px; }
+.my-today h2 { font-size: 16px; margin: 0; }
+.my-today .mt-sub { font-size: 13px; color: var(--gray-500); }
+.my-today .mt-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.my-today .mt-list li[hidden] { display: none; }
+.my-today .mt-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; text-align: left; cursor: pointer; font: inherit;
+  border: 1px solid var(--mine-b); background: var(--mine); border-radius: 8px; padding: 8px 10px; color: var(--gray-900); }
+.my-today .mt-item:hover { filter: brightness(.97); }
+.my-today .mt-main { flex: 1; min-width: 0; }
+.my-today .mt-line, .my-today .mt-topic { display: block; }
+.my-today .mt-time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.my-today .mt-room { color: var(--gray-700); margin-left: 6px; }
+.my-today .mt-topic { font-size: 13px; color: var(--gray-700); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.my-today .mt-go { color: var(--green); font-size: 13px; white-space: nowrap; }
+.my-today .mt-chev { display: none; color: var(--gray-500); font-size: 18px; }
+.my-today .live-tag { display: inline-block; background: var(--red); color: #fff; border-radius: 3px; font-size: 12px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; font-weight: 600; }
+.my-today .mt-more { margin-top: 8px; }
+.my-today .mt-more .btn { min-height: 36px; }
+
+/* 点“我今天的预订”中的一条后，高亮日程表中的目标格（约 2 秒淡去） */
+@keyframes jumpflash { 0%, 60% { box-shadow: 0 0 0 3px var(--green), 0 0 0 7px rgba(22,163,74,.25); } 100% { box-shadow: 0 0 0 0 rgba(22,163,74,0); } }
+.bk-card.jump-hl { animation: jumpflash 2s ease-out 1; position: relative; z-index: 1; }
+@keyframes jumpflash-in { 0%, 60% { box-shadow: inset 0 0 0 3px var(--green); } 100% { box-shadow: inset 0 0 0 0 rgba(22,163,74,0); } }
+.slot.jump-hl { animation: jumpflash-in 2s ease-out 1; }
+
+@media (max-width: 640px) {
+  .my-today { padding: 10px 12px; }
+  .my-today .mt-list { grid-template-columns: 1fr; }
+  .my-today .mt-item { min-height: 52px; }
+  .my-today .mt-topic { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  .my-today .mt-go { display: none; }
+  .my-today .mt-item .mt-chev { display: inline; }
+  .my-today .mt-more .btn { width: 100%; min-height: 44px; }
+}

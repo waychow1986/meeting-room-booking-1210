@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出首页“我今天的预订”的编码计划：在 GET /api/schedule 增加 myToday 字段（本设备、今天、有效、未结束、会议室未删除，按开始时间与会议室排序），首页新增纯函数渲染模块与跳转定位逻辑，测试先行覆盖 AC1～AC12，依赖与部署声明不变，并写出开发者命令。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/002-v1/plan.md",
+    ".ai-delivery/features/002-v1/runtime/deployment.json"
+  ],
+  "narrowings": []
+}

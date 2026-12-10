@@ -12,12 +12,18 @@ export default async function scheduleRoutes(app) {
     const q = request.query.date;
     const date = q === undefined || q === '' ? now.date : q;
     if (!isValidDate(date)) throw new ApiError(400, 'INVALID_DATE', '日期不对，请重新选择');
-    const [rooms, bookings] = await Promise.all([
+    const [rooms, bookings, myToday] = await Promise.all([
       app.db.query(ROOMS_SQL),
       app.db.query(
         `SELECT ${BOOKING_COLUMNS} FROM bookings b JOIN rooms r ON r.id = b.room_id
          WHERE b.booking_date = $1 AND b.status = 'active' AND r.deleted_at IS NULL
          ORDER BY b.room_id, b.start_min`, [date]),
+      // 首页“我今天的预订”：本设备、今天（与查看的日期无关）、有效、结束时间晚于现在、会议室未删除。
+      app.db.query(
+        `SELECT ${BOOKING_COLUMNS} FROM bookings b JOIN rooms r ON r.id = b.room_id
+         WHERE b.device_hash = $1 AND b.booking_date = $2 AND b.status = 'active'
+           AND b.end_min > $3 AND r.deleted_at IS NULL
+         ORDER BY b.start_min, b.room_id`, [request.deviceHash, now.date, now.minute]),
     ]);
     return {
       date,
@@ -26,6 +32,7 @@ export default async function scheduleRoutes(app) {
       now,
       rooms: rooms.rows.map(toRoom),
       bookings: bookings.rows.map((row) => toBooking(row, request)),
+      myToday: myToday.rows.map((row) => toBooking(row, request)),
     };
   });
 
