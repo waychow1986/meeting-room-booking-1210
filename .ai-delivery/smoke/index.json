@@ -1,0 +1,12 @@
+{
+  "schemaVersion" : 2,
+  "cases" : [ {
+    "id" : "SMK-001",
+    "title" : "预订主路径：选格预订、缺项、撞车、成功后首页显示（e2e/booking.spec.js）",
+    "command" : "npm ci && npm run test:e2e -- e2e/booking.spec.js",
+    "source" : {
+      "deliveryId" : "DLV-20261210-3DF318D0D5D1"
+    },
+    "lastSeconds" : null
+  } ]
+}
