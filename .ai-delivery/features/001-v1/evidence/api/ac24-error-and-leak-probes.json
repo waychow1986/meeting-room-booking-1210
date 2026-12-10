@@ -1,0 +1,103 @@
+[
+  {
+    "req": "POST /api/bookings [application/json] {bad json",
+    "status": 400,
+    "body": "{\"error\":{\"code\":\"VALIDATION_FAILED\",\"message\":\"请求内容不对。\",\"fields\":{}}}"
+  },
+  {
+    "req": "POST /api/bookings [text/plain] x=1",
+    "status": 415,
+    "body": "{\"error\":{\"code\":\"UNSUPPORTED_MEDIA_TYPE\",\"message\":\"请求格式不对，请刷新页面后重试\"}}"
+  },
+  {
+    "req": "POST /api/bookings [application/json] {\"roomId\":1,\"topic\":\"aaaaaaaaaaaaaaaaaaa",
+    "status": 413,
+    "body": "{\"error\":{\"code\":\"PAYLOAD_TOO_LARGE\",\"message\":\"提交的内容太长\"}}"
+  },
+  {
+    "req": "POST /api/bookings [application/json] {\"roomId\":\"abc\",\"date\":\"2301-13-45\",\"sta",
+    "status": 400,
+    "body": "{\"error\":{\"code\":\"VALIDATION_FAILED\",\"message\":\"开始和结束时间只能选 08:00–20:00 之间的整点或半点。日期不对。填写的内容不对：会议室、会议主题、预订人。\",\"fields\":{\"roomId\":\"INVALID\",\"date\":\"INVALID_DATE\",\"start\":\"INVALID_TIME\",\"end\":\"INVALID_TIME\",\"topic\":\"INVALID\",\"booker\":\"INVALID\"}}}"
+  },
+  {
+    "req": "POST /api/bookings [application/json] {\"roomId\":100000000000000000000,\"date\":\"",
+    "status": 400,
+    "body": "{\"error\":{\"code\":\"VALIDATION_FAILED\",\"message\":\"填写的内容不对：会议室。\",\"fields\":{\"roomId\":\"INVALID\"}}}"
+  },
+  {
+    "req": "GET /api/schedule?date=abc [application/json] ",
+    "status": 400,
+    "body": "{\"error\":{\"code\":\"INVALID_DATE\",\"message\":\"日期不对，请重新选择\"}}"
+  },
+  {
+    "req": "GET /api/schedule?date=10000-01-01 [application/json] ",
+    "status": 400,
+    "body": "{\"error\":{\"code\":\"INVALID_DATE\",\"message\":\"日期不对，请重新选择\"}}"
+  },
+  {
+    "req": "POST /api/bookings/abc/cancel [application/json] {}",
+    "status": 404,
+    "body": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"没有找到这条预订\"}}"
+  },
+  {
+    "req": "POST /api/bookings/99999999/cancel [application/json] {}",
+    "status": 404,
+    "body": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"没有找到这条预订\"}}"
+  },
+  {
+    "req": "GET /api/nope [application/json] ",
+    "status": 404,
+    "body": "{\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"没有这个接口\"}}"
+  },
+  {
+    "req": "GET /nope.html [application/json] ",
+    "status": 404,
+    "body": "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><title>页面不存在</title></head><body><p>页面不存在。<a href=\"/\">回到日程</a></p></body></html>\n"
+  },
+  {
+    "req": "POST /api/admin/session [application/json] {\"password\":123}",
+    "status": 401,
+    "body": "{\"error\":{\"code\":\"WRONG_PASSWORD\",\"message\":\"口令不对，请重新输入\",\"remainingAttempts\":4}}"
+  },
+  {
+    "req": "xss booking",
+    "status": 201
+  },
+  {
+    "req": "xss rendered",
+    "alertFired": false,
+    "imgInjected": 0
+  },
+  {
+    "req": "schedule booking fields",
+    "keys": [
+      "id",
+      "roomId",
+      "roomName",
+      "date",
+      "start",
+      "end",
+      "topic",
+      "booker",
+      "status",
+      "mine",
+      "started",
+      "cancellable",
+      "createdAt"
+    ]
+  },
+  {
+    "req": "/api/rooms keys",
+    "keys": [
+      "now",
+      "serverTime",
+      "rooms",
+      "lastBookerName"
+    ],
+    "lastBookerName": null
+  },
+  {
+    "req": "静态页面与脚本中是否出现管理员口令/时钟令牌",
+    "found": []
+  }
+]

@@ -1,0 +1,330 @@
+[
+  {
+    "step": "首页所有按钮/链接中含新增/修改/删除",
+    "hit": [
+      "会议室管理"
+    ]
+  },
+  {
+    "step": "点页脚会议室管理",
+    "url": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/admin-login.html",
+    "text": "订会议室预订\n返回日程\n会议室管理\n\n新增、修改、删除会议室需要管理员口令。普通同事不需要进入这里，查看和预订请回到日程。\n\n管理员口令\n进入管理\n\n进入后，在关闭浏览器之前都不用再输口令；用完可以点“退出管理”。"
+  },
+  {
+    "step": "非管理员直接打开 admin.html",
+    "url": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/admin-login.html"
+  },
+  {
+    "step": "越权直接请求",
+    "statuses": [
+      [
+        "GET rooms",
+        401,
+        "NOT_ADMIN"
+      ],
+      [
+        "POST",
+        401,
+        "NOT_ADMIN"
+      ],
+      [
+        "PUT",
+        401,
+        "NOT_ADMIN"
+      ],
+      [
+        "DELETE",
+        401,
+        "NOT_ADMIN"
+      ],
+      [
+        "伪造 mr_admin Cookie POST",
+        401,
+        "NOT_ADMIN"
+      ]
+    ],
+    "same": true
+  },
+  {
+    "step": "口令不对",
+    "alert": [
+      "口令不对，请重新输入。"
+    ],
+    "url": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/admin-login.html"
+  },
+  {
+    "step": "口令正确",
+    "url": "https://cand-3df318d0d5d1.eastus2.cloudapp.azure.com/admin.html"
+  },
+  {
+    "step": "mr_admin Cookie 属性",
+    "ck": [
+      {
+        "name": "mr_admin",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Strict"
+      }
+    ]
+  },
+  {
+    "label": "名称空白+人数0",
+    "name": "   ",
+    "cap": "0",
+    "dialogOpen": 1,
+    "text": "新增会议室\n名称\n最多 20 字\n请填写名称\n能坐几个人\n填 1–999 的整数\n能坐几个人要填 1–999 的整数\n取消\n保存",
+    "kept": [
+      "   ",
+      "0"
+    ],
+    "toast": []
+  },
+  {
+    "label": "名称21字",
+    "name": "vt长长长长长长长长长长长长长长长长长长长",
+    "cap": "5",
+    "dialogOpen": 1,
+    "text": "新增会议室\n名称\n最多 20 字\n名称最多 20 个字\n能坐几个人\n填 1–999 的整数\n取消\n保存",
+    "kept": [
+      "vt长长长长长长长长长长长长长长长长长长长",
+      "5"
+    ],
+    "toast": []
+  },
+  {
+    "label": "重名",
+    "name": "vt洽谈室",
+    "cap": "5",
+    "dialogOpen": 1,
+    "text": "新增会议室\n名称\n最多 20 字\n已经有叫「vt洽谈室」的会议室了，换个名称\n能坐几个人\n填 1–999 的整数\n取消\n保存",
+    "kept": [
+      "vt洽谈室",
+      "5"
+    ],
+    "toast": []
+  },
+  {
+    "label": "重名带前后空格",
+    "name": " vt洽谈室 ",
+    "cap": "5",
+    "dialogOpen": 1,
+    "text": "新增会议室\n名称\n最多 20 字\n已经有叫「vt洽谈室」的会议室了，换个名称\n能坐几个人\n填 1–999 的整数\n取消\n保存",
+    "kept": [
+      " vt洽谈室 ",
+      "5"
+    ],
+    "toast": []
+  },
+  {
+    "label": "人数1000",
+    "name": "vt新室",
+    "cap": "1000",
+    "dialogOpen": 1,
+    "text": "新增会议室\n名称\n最多 20 字\n能坐几个人\n填 1–999 的整数\n能坐几个人要填 1–999 的整数\n取消\n保存",
+    "kept": [
+      "vt新室",
+      "1000"
+    ],
+    "toast": []
+  },
+  {
+    "label": "人数1.5",
+    "name": "vt新室",
+    "cap": "1.5",
+    "dialogOpen": 1,
+    "text": "新增会议室\n名称\n最多 20 字\n能坐几个人\n填 1–999 的整数\n能坐几个人要填 1–999 的整数\n取消\n保存",
+    "kept": [
+      "vt新室",
+      "1.5"
+    ],
+    "toast": []
+  },
+  {
+    "label": "人数-1",
+    "name": "vt新室",
+    "cap": "-1",
+    "dialogOpen": 1,
+    "text": "新增会议室\n名称\n最多 20 字\n能坐几个人\n填 1–999 的整数\n能坐几个人要填 1–999 的整数\n取消\n保存",
+    "kept": [
+      "vt新室",
+      "-1"
+    ],
+    "toast": []
+  },
+  {
+    "label": "人数abc",
+    "name": "vt新室",
+    "cap": "abc",
+    "dialogOpen": 1,
+    "text": "新增会议室\n名称\n最多 20 字\n能坐几个人\n填 1–999 的整数\n能坐几个人要填 1–999 的整数\n取消\n保存",
+    "kept": [
+      "vt新室",
+      "abc"
+    ],
+    "toast": []
+  },
+  {
+    "label": "人数",
+    "name": "vt新室",
+    "cap": "",
+    "dialogOpen": 1,
+    "text": "新增会议室\n名称\n最多 20 字\n能坐几个人\n填 1–999 的整数\n能坐几个人要填 1–999 的整数\n取消\n保存",
+    "kept": [
+      "vt新室",
+      ""
+    ],
+    "toast": []
+  },
+  {
+    "label": "名称20字+人数1",
+    "name": "vt二二二二二二二二二二二二二二二二二二",
+    "cap": "1",
+    "dialogOpen": 0,
+    "text": null,
+    "kept": null,
+    "toast": [
+      "已新增「vt二二二二二二二二二二二二二二二二二二」，首页已显示"
+    ]
+  },
+  {
+    "label": "人数999",
+    "name": "vt九九九",
+    "cap": "999",
+    "dialogOpen": 0,
+    "text": null,
+    "kept": null,
+    "toast": [
+      "已新增「vt九九九」，首页已显示"
+    ]
+  },
+  {
+    "step": "修改弹窗初值",
+    "v": [
+      "vt洽谈室",
+      "4"
+    ]
+  },
+  {
+    "step": "修改为重名",
+    "text": "修改会议室\n名称\n最多 20 字\n已经有叫「vt小会议室A」的会议室了，换个名称\n能坐几个人\n填 1–999 的整数\n取消\n保存"
+  },
+  {
+    "step": "修改人数0",
+    "text": "修改会议室\n名称\n最多 20 字\n能坐几个人\n填 1–999 的整数\n能坐几个人要填 1–999 的整数\n取消\n保存"
+  },
+  {
+    "step": "修改保存",
+    "toast": [
+      "已保存，首页已按新信息显示"
+    ]
+  },
+  {
+    "matrix": [
+      [
+        "",
+        5,
+        400,
+        "VALIDATION_FAILED {\"name\":\"REQUIRED\"}"
+      ],
+      [
+        "vtxxxxxxxxxxxxxxxxxxx",
+        5,
+        400,
+        "VALIDATION_FAILED {\"name\":\"TOO_LONG\"}"
+      ],
+      [
+        "vt洽谈室改",
+        5,
+        409,
+        "ROOM_NAME_TAKEN {\"name\":\"DUPLICATE\"}"
+      ],
+      [
+        "vtA",
+        0,
+        400,
+        "VALIDATION_FAILED {\"capacity\":\"INVALID_CAPACITY\"}"
+      ],
+      [
+        "vtA",
+        1000,
+        400,
+        "VALIDATION_FAILED {\"capacity\":\"INVALID_CAPACITY\"}"
+      ],
+      [
+        "vtA",
+        1.5,
+        400,
+        "VALIDATION_FAILED {\"capacity\":\"INVALID_CAPACITY\"}"
+      ],
+      [
+        "vtA",
+        -1,
+        400,
+        "VALIDATION_FAILED {\"capacity\":\"INVALID_CAPACITY\"}"
+      ],
+      [
+        "vtA",
+        "abc",
+        400,
+        "VALIDATION_FAILED {\"capacity\":\"INVALID_CAPACITY\"}"
+      ],
+      [
+        "vtA",
+        null,
+        400,
+        "VALIDATION_FAILED {\"capacity\":\"INVALID_CAPACITY\"}"
+      ]
+    ]
+  },
+  {
+    "step": "首页会议室顺序",
+    "rooms": [
+      [
+        26,
+        "vt大会议室",
+        20
+      ],
+      [
+        27,
+        "vt小会议室A",
+        6
+      ],
+      [
+        28,
+        "vt洽谈室改",
+        8
+      ],
+      [
+        31,
+        "vt二二二二二二二二二二二二二二二二二二",
+        1
+      ],
+      [
+        32,
+        "vt九九九",
+        999
+      ]
+    ],
+    "bookingsOfEdited": [
+      [
+        "14:00",
+        "14:30",
+        "vt洽谈室改",
+        "进行中格"
+      ],
+      [
+        "15:00",
+        "16:00",
+        "vt洽谈室改",
+        "周会"
+      ],
+      [
+        "16:00",
+        "16:30",
+        "vt洽谈室改",
+        "相接"
+      ]
+    ]
+  }
+]

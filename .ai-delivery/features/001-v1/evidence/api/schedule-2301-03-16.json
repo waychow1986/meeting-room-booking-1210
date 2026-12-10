@@ -1,0 +1,47 @@
+{
+  "status": 200,
+  "body": {
+    "date": "2301-03-16",
+    "today": "2301-03-15",
+    "isPast": false,
+    "now": {
+      "date": "2301-03-15",
+      "time": "14:10",
+      "minute": 850
+    },
+    "rooms": [
+      {
+        "id": 26,
+        "name": "vt大会议室",
+        "capacity": 20
+      },
+      {
+        "id": 27,
+        "name": "vt小会议室A",
+        "capacity": 6
+      },
+      {
+        "id": 28,
+        "name": "vt洽谈室",
+        "capacity": 4
+      }
+    ],
+    "bookings": [
+      {
+        "id": 29,
+        "roomId": 28,
+        "roomName": "vt洽谈室",
+        "date": "2301-03-16",
+        "start": "10:00",
+        "end": "11:00",
+        "topic": "次日面试",
+        "booker": "刘洋",
+        "status": "active",
+        "mine": false,
+        "started": false,
+        "cancellable": false,
+        "createdAt": "2026-12-10T02:59:53.248Z"
+      }
+    ]
+  }
+}

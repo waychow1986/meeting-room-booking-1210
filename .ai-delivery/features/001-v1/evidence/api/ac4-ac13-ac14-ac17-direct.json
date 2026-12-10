@@ -1,0 +1,343 @@
+[
+  {
+    "case": "结束=开始",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-15",
+      "topic": "API边界",
+      "booker": "测试",
+      "start": "15:00",
+      "end": "15:00"
+    },
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "结束时间必须晚于开始时间。",
+        "fields": {
+          "end": "END_NOT_AFTER_START"
+        }
+      }
+    }
+  },
+  {
+    "case": "结束早于开始",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-15",
+      "topic": "API边界",
+      "booker": "测试",
+      "start": "17:00",
+      "end": "16:30"
+    },
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "结束时间必须晚于开始时间。",
+        "fields": {
+          "end": "END_NOT_AFTER_START"
+        }
+      }
+    }
+  },
+  {
+    "case": "09:15",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-20",
+      "topic": "API边界",
+      "booker": "测试",
+      "start": "09:15",
+      "end": "10:00"
+    },
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "开始和结束时间只能选 08:00–20:00 之间的整点或半点。",
+        "fields": {
+          "start": "INVALID_TIME"
+        }
+      }
+    }
+  },
+  {
+    "case": "结束20:30",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-20",
+      "topic": "API边界",
+      "booker": "测试",
+      "start": "19:00",
+      "end": "20:30"
+    },
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "开始和结束时间只能选 08:00–20:00 之间的整点或半点。",
+        "fields": {
+          "end": "INVALID_TIME"
+        }
+      }
+    }
+  },
+  {
+    "case": "开始07:30",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-20",
+      "topic": "API边界",
+      "booker": "测试",
+      "start": "07:30",
+      "end": "08:30"
+    },
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "开始和结束时间只能选 08:00–20:00 之间的整点或半点。",
+        "fields": {
+          "start": "INVALID_TIME"
+        }
+      }
+    }
+  },
+  {
+    "case": "开始20:00",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-20",
+      "topic": "API边界",
+      "booker": "测试",
+      "start": "20:00",
+      "end": "20:30"
+    },
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "开始和结束时间只能选 08:00–20:00 之间的整点或半点。",
+        "fields": {
+          "start": "INVALID_TIME",
+          "end": "INVALID_TIME"
+        }
+      }
+    }
+  },
+  {
+    "case": "过去日期",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-14",
+      "topic": "API边界",
+      "booker": "测试",
+      "start": "10:00",
+      "end": "11:00"
+    },
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "SLOT_PAST",
+        "message": "这个时段已经过去，不能预订"
+      }
+    }
+  },
+  {
+    "case": "13:30 已过去",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-15",
+      "topic": "API边界",
+      "booker": "测试",
+      "start": "13:30",
+      "end": "14:00"
+    },
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "SLOT_PAST",
+        "message": "这个时段已经过去，不能预订"
+      }
+    }
+  },
+  {
+    "case": "主题51",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-15",
+      "topic": "题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+      "booker": "测试",
+      "start": "18:00",
+      "end": "18:30"
+    },
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "会议主题最多 50 个字。",
+        "fields": {
+          "topic": "TOO_LONG"
+        }
+      }
+    }
+  },
+  {
+    "case": "预订人21",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-15",
+      "topic": "API边界",
+      "booker": "名名名名名名名名名名名名名名名名名名名名名",
+      "start": "18:00",
+      "end": "18:30"
+    },
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "预订人名字最多 20 个字。",
+        "fields": {
+          "booker": "TOO_LONG"
+        }
+      }
+    }
+  },
+  {
+    "case": "主题空白",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-15",
+      "topic": "   ",
+      "booker": "测试",
+      "start": "18:00",
+      "end": "18:30"
+    },
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "还缺少：会议主题。",
+        "fields": {
+          "topic": "REQUIRED"
+        }
+      }
+    }
+  },
+  {
+    "case": "预订人空",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-15",
+      "topic": "API边界",
+      "booker": "",
+      "start": "18:00",
+      "end": "18:30"
+    },
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "还缺少：预订人。",
+        "fields": {
+          "booker": "REQUIRED"
+        }
+      }
+    }
+  },
+  {
+    "case": "全天 08:00-20:00",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-20",
+      "topic": "API边界",
+      "booker": "测试",
+      "start": "08:00",
+      "end": "20:00"
+    },
+    "status": 201,
+    "body": {
+      "booking": {
+        "id": 39,
+        "roomId": 28,
+        "roomName": "vt洽谈室",
+        "date": "2301-03-20",
+        "start": "08:00",
+        "end": "20:00",
+        "topic": "API边界",
+        "booker": "测试",
+        "status": "active",
+        "mine": true,
+        "started": false,
+        "cancellable": true,
+        "createdAt": "2026-12-10T03:01:58.686Z"
+      }
+    }
+  },
+  {
+    "case": "重复全天(撞车)",
+    "request": {
+      "roomId": 28,
+      "date": "2301-03-20",
+      "topic": "API边界",
+      "booker": "测试",
+      "start": "12:00",
+      "end": "12:30"
+    },
+    "status": 409,
+    "body": {
+      "error": {
+        "code": "BOOKING_CONFLICT",
+        "message": "和已有的预订撞了",
+        "conflicts": [
+          {
+            "id": 39,
+            "roomId": 28,
+            "roomName": "vt洽谈室",
+            "date": "2301-03-20",
+            "start": "08:00",
+            "end": "20:00",
+            "topic": "API边界",
+            "booker": "测试",
+            "status": "active",
+            "mine": true,
+            "started": false,
+            "cancellable": true,
+            "createdAt": "2026-12-10T03:01:58.686Z"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "之后 vt洽谈室 2301-03-15 / 03-20 的预订",
+    "d15": [
+      [
+        "14:00",
+        "14:30",
+        "进行中格",
+        "李四"
+      ],
+      [
+        "15:00",
+        "16:00",
+        "周会",
+        "张三"
+      ],
+      [
+        "16:00",
+        "16:30",
+        "相接",
+        "李四"
+      ]
+    ],
+    "d20": [
+      [
+        "08:00",
+        "20:00",
+        "API边界"
+      ]
+    ]
+  }
+]
